@@ -285,25 +285,52 @@
     --typo3-btn-hover-color: var(--typo3-state-primary-color);
 }
 
-/* Tabs: plain labels with an accent underline instead of tinted tiles. */
-[data-theme^=clean] .nav-tabs .nav-item:not(.has-validation-error) > .nav-link {
-    --typo3-nav-link-state-bg: transparent;
+/* Tabs: a segmented control in the same language as buttons (edge, radius),
+   so they read as switchable views rather than underlined text. */
+[data-theme^=clean] .nav-tabs {
+    --typo3-nav-border-width: 0px;
+    /* Core forces the active colours with !important, so they are set at the source. */
+    --typo3-nav-link-color: var(--clean-muted);
+    --typo3-nav-link-bg: transparent;
+    --typo3-nav-link-hover-color: var(--typo3-text-color-base);
+    --typo3-nav-link-hover-bg: var(--clean-ghost-hover);
+    --typo3-nav-link-focus-color: var(--typo3-text-color-base);
+    --typo3-nav-link-focus-bg: var(--clean-ghost-hover);
+    --typo3-nav-link-active-color: var(--typo3-text-color-base);
+    --typo3-nav-link-active-bg: var(--clean-surface);
+    /* Via the padding variables so the error-icon indent on invalid tabs survives. */
+    --typo3-nav-link-padding-y: .3125rem;
+    --typo3-nav-link-padding-x: .875rem;
+    flex-grow: 0;
+    gap: 2px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 3px;
+    background: var(--clean-canvas);
+    border: 1px solid var(--clean-border);
+    border-radius: var(--clean-radius);
 }
 
-[data-theme^=clean] .nav-tabs .nav-item:not(.has-validation-error) > .nav-link:hover {
-    --typo3-nav-link-state-bg: var(--clean-canvas);
+[data-theme^=clean] .nav-tabs .nav-link {
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: var(--clean-radius-sm);
+    font-weight: 500;
+    outline-offset: 0;
+    text-decoration: none;
 }
 
 [data-theme^=clean] .nav-tabs .nav-item:not(.has-validation-error) > .nav-link.active {
-    --typo3-nav-link-state-color: light-dark(var(--token-color-primary-70), var(--token-color-primary-30));
-    --typo3-nav-link-state-bg: transparent;
-    background: transparent;
-    box-shadow: inset 0 -2px 0 currentColor;
+    border-color: var(--clean-border);
+    box-shadow: 0 1px 2px light-dark(rgba(27, 36, 64, .08), rgba(0, 0, 0, .4));
     font-weight: 600;
 }
 
-[data-theme^=clean] .nav-tabs {
-    --typo3-nav-border-color: var(--clean-border);
+/* Core draws borderless buttons with our default edge; keep them flat. */
+[data-theme^=clean] .btn-default.btn-borderless {
+    --typo3-btn-bg: transparent;
+    --typo3-btn-border-color: transparent;
+    --typo3-btn-hover-border-color: transparent;
 }
 
 /* Page module: content elements as clean cards. */

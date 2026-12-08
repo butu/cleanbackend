@@ -118,3 +118,9 @@
 [data-theme^=clean] .contextual-record-edit-body .typo3-TCEforms {
     max-width: none;
 }
+
+/* Editors finish in the drawer; a second full-screen route to the same form
+   only splits the workflow. */
+[data-theme^=clean] .contextual-record-edit-header .t3js-contextual-fullscreen {
+    display: none;
+}
