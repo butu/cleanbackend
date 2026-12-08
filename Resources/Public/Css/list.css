@@ -58,6 +58,28 @@
     border-bottom-width: 0;
 }
 
+/* Records in untranslated languages: a full yellow row per record turns long
+   lists into stripes; an edge marker plus the core warning icon is enough. */
+[data-theme^=clean] .module[data-module-name=records] .table .outdated {
+    --typo3-table-bg: var(--clean-surface);
+    --typo3-table-color: var(--typo3-text-color-base);
+    --typo3-table-border-color: var(--clean-border);
+}
+
+[data-theme^=clean] .module[data-module-name=records] .table .outdated > :first-child {
+    box-shadow: inset 3px 0 0 var(--typo3-state-warning-bg);
+}
+
+/* The matching page notice is information, not an error: a quiet bordered
+   note keeps it readable without dominating the module. */
+[data-theme^=clean] .module[data-module-name=records] .typo3-messages .alert-warning {
+    --typo3-alert-bg: var(--clean-surface);
+    --typo3-alert-color: var(--typo3-text-color-base);
+    --typo3-alert-border-color: var(--clean-border);
+    --typo3-alert-padding-y: .75rem;
+    border-inline-start: 3px solid var(--typo3-state-warning-bg);
+}
+
 [data-theme^=clean] .recordlist .col-title a {
     color: inherit;
     font-weight: 500;

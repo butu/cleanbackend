@@ -97,3 +97,23 @@
 [data-theme=clean-focus] .form-irre-object .panel-actions .btn.disabled {
     display: none;
 }
+
+/* Allowed file extensions are a hint, not content: dark filled pills were the
+   loudest element of the field, so they become muted outline chips. */
+[data-theme^=clean] .form-text .badge {
+    --typo3-badge-bg: transparent;
+    --typo3-badge-color: var(--clean-muted);
+    --typo3-badge-border-color: var(--clean-border);
+    font-weight: 500;
+}
+
+/* User settings: one readable column like the record forms. */
+[data-theme^=clean] .module[data-module-name=user_setup] .module-body-container > form {
+    max-width: 60rem;
+}
+
+/* Checkboxes and radios in lists stand alone without a label to click, so the
+   box itself grows towards a comfortable target. */
+[data-theme^=clean] .recordlist .col-checkbox .form-check-input {
+    font-size: 1.125rem;
+}

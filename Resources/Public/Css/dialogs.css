@@ -12,9 +12,16 @@
     border-bottom: 1px solid var(--clean-border);
 }
 
-[data-theme^=clean] .modal-title {
+[data-theme^=clean] .modal-title,
+[data-theme^=clean] .modal-header-title {
     font-size: 1rem;
     font-weight: 600;
+}
+
+/* The wizard opens in the large size, which leaves half the dialog empty for a
+   short list; a fixed medium height also keeps it from jumping while searching. */
+[data-theme^=clean] .modal:has(typo3-backend-new-record-wizard) {
+    --typo3-modal-height: 640px;
 }
 
 /* The wizard lives in a shadow root, so only its custom properties reach it.

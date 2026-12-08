@@ -9,15 +9,20 @@
     --clean-chrome-hover: #2b2e33;
     --clean-chrome-active: #363a40;
     --clean-chrome-text: #c9ccd1;
+    --clean-chrome-dark: #16171a;
+    --clean-chrome-dark-hover: #212328;
+    --clean-chrome-dark-active: #2c2f35;
     --clean-accent: hsl(217 72% 44%);
-    --clean-border: light-dark(#e6e9f0, var(--token-color-neutral-80));
+    --clean-border: light-dark(#e6e9f0, #33373e);
     /* Buttons need a firmer edge than surface hairlines to read as clickable. */
-    --clean-btn-border: light-dark(#cdd3df, var(--token-color-neutral-70));
+    --clean-btn-border: light-dark(#cdd3df, #454a52);
+    /* Field and checkbox edges must reach 3:1 against the surface to be found at all. */
+    --clean-field-border: light-dark(#858b9b, #737a86);
     --clean-accent-tint: light-dark(#e7effd, #1d2d4a);
     --clean-accent-text: light-dark(#1a4fb3, #a9c6ff);
     --clean-ghost-hover: light-dark(#e9ecf2, var(--token-color-neutral-80));
-    --clean-canvas: light-dark(#f6f7fa, var(--token-color-neutral-88));
-    --clean-surface: light-dark(#ffffff, var(--token-color-neutral-92));
+    --clean-canvas: light-dark(#f6f7fa, #1b1d21);
+    --clean-surface: light-dark(#ffffff, #24272c);
     --clean-muted: light-dark(#6b7287, #9aa2ba);
     --clean-radius: .5rem;
     --clean-radius-sm: .375rem;
@@ -37,6 +42,10 @@
     --typo3-header-font-family: var(--typo3-font-family-sans-serif);
     --typo3-font-size: .8125rem;
     --typo3-font-size-small: .75rem;
+    /* One control height (about 32px at 13px text) for fields and buttons. */
+    --typo3-input-font-size: .8125rem;
+    --typo3-input-padding-y: .3125rem;
+    --typo3-input-border-color: var(--clean-field-border);
 
     --typo3-surface-base: var(--clean-canvas);
     --typo3-surface-container-lowest: var(--clean-surface);
@@ -59,6 +68,22 @@
     --typo3-table-padding-x: 1rem;
     --typo3-panel-header-bg: transparent;
     --typo3-recordlist-header-bg: transparent;
+}
+
+/* Header and sidebar force a dark scheme, where light-dark() would always pick
+   the dark value, so the frame colour switches on the document scheme instead. */
+[data-theme^=clean][data-color-scheme=dark] {
+    --clean-chrome: var(--clean-chrome-dark);
+    --clean-chrome-hover: var(--clean-chrome-dark-hover);
+    --clean-chrome-active: var(--clean-chrome-dark-active);
+}
+
+@media (prefers-color-scheme: dark) {
+    [data-theme^=clean]:not([data-color-scheme=light]) {
+        --clean-chrome: var(--clean-chrome-dark);
+        --clean-chrome-hover: var(--clean-chrome-dark-hover);
+        --clean-chrome-active: var(--clean-chrome-dark-active);
+    }
 }
 
 /* Header and sidebar share one dark surface, so both need dark-scheme contrast. */
@@ -144,6 +169,24 @@
     --module-body-padding: var(--module-body-padding-y) var(--module-body-padding-x);
 }
 
+/* On phones 2rem gutters cost a tenth of the width and push docheader buttons
+   into extra rows. */
+@media (max-width: 575px) {
+    [data-theme^=clean] .module {
+        --module-docheader-padding-x: 1rem;
+        --module-body-padding-x: 1rem;
+        --module-docheader-padding: .625rem var(--module-docheader-padding-x);
+        --module-body-padding: var(--module-body-padding-y) var(--module-body-padding-x);
+    }
+}
+
+/* Small buttons in toolbars use the same 13px/32px control size as forms. */
+[data-theme^=clean] .module-docheader,
+[data-theme^=clean] .recordlist-heading {
+    --typo3-input-sm-font-size: var(--typo3-font-size);
+    --typo3-input-sm-padding-x: .75rem;
+}
+
 /* Docheader: one quiet bar; action buttons are ghost buttons until hovered. */
 [data-theme^=clean] .module-docheader-navigation {
     border-bottom: 0;
@@ -169,7 +212,8 @@
 
 /* The body padding already separates title and docheader; core adds another 2rem. */
 [data-theme^=clean] .module-body-container > typo3-backend-editable-page-title,
-[data-theme^=clean] .module-body-container > h1:first-child {
+[data-theme^=clean] .module-body-container > h1:first-child,
+[data-theme^=clean] .module-body-container > .typo3-messages-container:not(:has(*)) + h1 {
     margin-top: 0;
 }
 
@@ -183,6 +227,14 @@
 [data-theme^=clean] .btn-default {
     --typo3-btn-bg: var(--clean-surface);
     --typo3-btn-border-color: var(--clean-btn-border);
+}
+
+/* Our scoped resting colours outrank core's plain .btn:hover swap, so the
+   swap is restated with doubled weight to win over every themed variant. */
+[data-theme^=clean] .btn.btn:hover {
+    --typo3-btn-bg: var(--typo3-btn-hover-bg);
+    --typo3-btn-border-color: var(--typo3-btn-hover-border-color);
+    --typo3-btn-color: var(--typo3-btn-hover-color);
 }
 
 /* With ghost buttons around it, Save must carry the primary emphasis. */
@@ -262,6 +314,8 @@
     min-height: 1.875rem;
     margin-block: 0 .75rem;
     margin-inline: 0 .5rem;
+    /* Card border plus header padding: the title lines up with the card content. */
+    padding-inline-start: calc(1rem + 1px);
 }
 
 /* Title and edit icon share one row in every view; core stacks them. */
@@ -487,23 +541,34 @@
     box-shadow: none;
 }
 
-/* Form fields: slightly taller, clear focus ring in the accent colour. */
-[data-theme^=clean] .form-control,
-[data-theme^=clean] .form-select {
-    min-height: 2.375rem;
-    border-color: var(--clean-border);
+/* Panels sit on the sheet as white cards; a grey header bar would be a fourth
+   surface level next to canvas, surface and chrome. */
+[data-theme^=clean] .panel {
+    --typo3-panel-bg: var(--clean-surface);
+    --typo3-panel-border-color: var(--clean-border);
+    --typo3-panel-header-bg: transparent;
 }
 
+/* Form fields: clear focus ring in the accent colour. */
 [data-theme^=clean] .form-control:focus,
 [data-theme^=clean] .form-select:focus {
-    border-color: var(--clean-accent);
-    box-shadow: 0 0 0 3px light-dark(rgba(10, 143, 140, .15), rgba(10, 143, 140, .35));
+    border-color: var(--clean-accent-text);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--clean-accent-text) 25%, transparent);
 }
 
 /* Dashboard: tab bar blends into the sheet instead of a grey band. */
 [data-theme^=clean] .dashboard-header {
     --dashboard-header-bg: var(--clean-surface);
     --dashboard-header-border-color: var(--clean-border);
+}
+
+[data-theme^=clean] .widget {
+    --widget-bg: var(--clean-surface);
+    --widget-border-color: var(--clean-border);
+}
+
+[data-theme^=clean] .widget-header {
+    border-bottom-color: var(--clean-border);
 }
 
 /* Page module grid: core lets the fixed table grow wider than its container. */
@@ -530,6 +595,49 @@
     font-weight: 600;
 }
 
+/* The type icon is the fastest way to scan a column, so it stays as a compact
+   glyph aligned with the title instead of a padded button. */
+[data-theme^=clean] .t3-page-ce-header-left > .btn-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    min-height: 0;
+    padding: 0;
+    margin-inline-start: -.25rem;
+    border-radius: var(--clean-radius-sm);
+}
+
+[data-theme^=clean] .t3-page-ce-header[draggable=true] {
+    position: relative;
+}
+
+[data-theme^=clean] .t3-page-ce-header[draggable=true]:active {
+    cursor: grabbing;
+}
+
+/* Hidden elements: the icon overlay names the state, a hatched edge makes it
+   visible at a glance; the header stays fully readable. */
+[data-theme^=clean] .t3-page-ce-hidden .t3-page-ce-element {
+    --clean-hidden-edge: var(--clean-field-border);
+    opacity: 1;
+    border-style: dashed;
+    border-color: var(--clean-hidden-edge);
+    background-color: var(--clean-surface);
+    background-image: repeating-linear-gradient(-45deg, var(--clean-hidden-edge) 0 2px, transparent 2px 6px);
+    background-size: 5px 100%;
+    background-repeat: no-repeat;
+}
+
+[data-theme^=clean] .t3-page-ce-hidden .t3-page-ce-body {
+    color: var(--clean-muted);
+}
+
+[data-theme^=clean] .t3-page-ce-hidden .t3-page-ce-body img {
+    opacity: .5;
+}
+
 /* Core pulls the body up under a borderless header; with our hairline that
    would glue the preview text to the divider. */
 [data-theme^=clean] .t3-page-ce-body {
@@ -548,10 +656,10 @@
     --typo3-btn-hover-bg: var(--clean-canvas);
 }
 
-/* Actions appear when they are needed: on hover or keyboard focus of the area. */
+/* Actions stay findable at rest and come to full strength on hover or focus. */
 @media (hover: hover) and (pointer: fine) {
     [data-theme^=clean] .t3-page-ce-header-right {
-        opacity: 0;
+        opacity: .75;
         transition: opacity .15s ease;
     }
 
@@ -560,18 +668,47 @@
         opacity: 1;
     }
 
-    /* Invisible controls must not catch clicks meant for the neighbouring card. */
-    [data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-actions {
+    /* At rest the insert button is a quiet neutral dot on the seam; the accent
+       line only appears for the card under the pointer or keyboard. */
+    [data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-actions::before {
         opacity: 0;
-        pointer-events: none;
         transition: opacity .15s ease;
     }
 
+    [data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-actions > .btn {
+        --typo3-btn-border-color: var(--clean-btn-border);
+        --typo3-btn-color: var(--clean-muted);
+    }
+
     /* Nested elements (containers) reveal only their own control, not the parent's. */
-    [data-theme^=clean] .t3-page-ce:hover:not(:has(.t3-page-ce:hover)) > .t3-page-ce-actions,
-    [data-theme^=clean] .t3-page-ce:focus-within:not(:has(.t3-page-ce:focus-within)) > .t3-page-ce-actions {
+    [data-theme^=clean] .t3-page-ce:hover:not(:has(.t3-page-ce:hover)) > .t3-page-ce-actions::before,
+    [data-theme^=clean] .t3-page-ce:focus-within:not(:has(.t3-page-ce:focus-within)) > .t3-page-ce-actions::before {
         opacity: 1;
-        pointer-events: auto;
+    }
+
+    [data-theme^=clean] .t3-page-ce:hover:not(:has(.t3-page-ce:hover)) > .t3-page-ce-actions > .btn,
+    [data-theme^=clean] .t3-page-ce:focus-within:not(:has(.t3-page-ce:focus-within)) > .t3-page-ce-actions > .btn {
+        --typo3-btn-border-color: var(--clean-insert-color);
+        --typo3-btn-color: var(--clean-insert-color);
+    }
+
+    /* Dotted grip in the header gutter hints that cards can be dragged. */
+    [data-theme^=clean] .t3-page-ce-header[draggable=true]::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: .25rem;
+        top: 50%;
+        width: 8px;
+        height: 12px;
+        margin-top: -6px;
+        background-image: radial-gradient(circle, var(--clean-muted) 1px, transparent 1.25px);
+        background-size: 4px 4px;
+        opacity: 0;
+        transition: opacity .15s ease;
+    }
+
+    [data-theme^=clean] .t3-page-ce-header[draggable=true]:hover::before {
+        opacity: 1;
     }
 }
 
@@ -604,8 +741,7 @@
 [data-theme=clean-focus] .module-docheader-buttons .btn:has(.icon-actions-system-cache-clear),
 [data-theme=clean-focus] .module-docheader-buttons .btn:has(.icon-actions-refresh),
 [data-theme=clean-focus] .module-docheader-buttons .btn:has(.icon-actions-share-alt),
-[data-theme=clean-focus] .recordidentity-id,
-[data-theme=clean-focus] .t3-page-ce-header-left {
+[data-theme=clean-focus] .recordidentity-id {
     display: none;
 }
 
@@ -622,11 +758,6 @@
 
 [data-theme^=clean] .t3-page-column-lang-name {
     padding: 1rem !important;
-}
-
-/* Ghost buttons have no visible box, so their icon must sit on the edge, not the padding. */
-[data-theme^=clean] .module-docheader-buttons .module-docheader-column:first-child > .btn-toolbar {
-    margin-inline-start: -.5rem;
 }
 
 /* Accessibility: focus rings must reach 3:1 against both light and dark surfaces. */
@@ -655,6 +786,45 @@
 @media (hover: hover) and (pointer: fine) {
     [data-theme^=clean] .col-control > .btn-group {
         opacity: .6;
+    }
+}
+
+/* Forced colours drop tinted backgrounds and shadows, which carry selection,
+   the active module and the insertion line here; system colours replace them. */
+@media (forced-colors: active) {
+    [data-theme^=clean] .node-selected,
+    [data-theme^=clean] .modulemenu-action.modulemenu-action-active,
+    [data-theme^=clean] .modulemenu-action[aria-current] {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
+
+    [data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-actions::before {
+        forced-color-adjust: none;
+        background: Highlight;
+    }
+
+    [data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-actions > .btn {
+        border-color: ButtonText;
+        color: ButtonText;
+    }
+
+    [data-theme^=clean] .btn:focus-visible,
+    [data-theme^=clean] .btn:has(:focus-visible),
+    [data-theme^=clean] .form-control:focus,
+    [data-theme^=clean] .form-select:focus,
+    [data-theme^=clean] .node:focus-visible,
+    [data-theme^=clean] .modulemenu-action:focus-visible {
+        outline: 2px solid Highlight !important;
+    }
+
+    [data-theme^=clean] .t3-page-column:has(> .t3-page-ce-wrapper),
+    [data-theme^=clean] .t3-page-ce-element {
+        border-color: CanvasText;
+    }
+
+    [data-theme^=clean] .t3-page-ce-hidden .t3-page-ce-element {
+        border-color: GrayText;
     }
 }
 
