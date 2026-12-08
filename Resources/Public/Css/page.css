@@ -29,7 +29,6 @@
     padding: 0;
     /* Core's header gap would offset the subgrid tracks against the body cells. */
     gap: 0;
-    border-bottom: 0;
 }
 
 /* With a thumbnail the small type icon only repeats information; the context
@@ -62,7 +61,6 @@
 /* Bodies without the row vocabulary (core types, other projects) get two lines
    at most, so every row keeps the same rhythm. */
 [data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) > .t3-page-ce-body {
-    grid-column: label / actions;
     grid-row: 2 / 4;
     max-height: 2.5rem;
     margin: 0;
@@ -222,19 +220,6 @@
     /* The header box starts after the row padding; the grip belongs in the gutter. */
     [data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) > .t3-page-ce-header[draggable=true]::before {
         inset-inline-start: -.75rem;
-    }
-}
-
-@media (hover: hover) and (pointer: fine) {
-    /* A full-width accent line on every card hover pulled the eye away from the
-       content; it now only marks the insert position the "+" itself targets. */
-    [data-theme^=clean] .t3-page-ce:hover:not(:has(.t3-page-ce:hover)) > .t3-page-ce-actions::before,
-    [data-theme^=clean] .t3-page-ce:focus-within:not(:has(.t3-page-ce:focus-within)) > .t3-page-ce-actions::before {
-        opacity: 0;
-    }
-
-    [data-theme^=clean] .t3-page-ce > .t3-page-ce-element ~ .t3-page-ce-actions:has(> .btn:hover, > .btn:focus-visible)::before {
-        opacity: 1;
     }
 }
 

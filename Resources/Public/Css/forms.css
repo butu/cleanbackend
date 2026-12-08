@@ -134,13 +134,9 @@
     display: none;
 }
 
-/* Text fields match the calm rich text frame; their label and fill already
-   mark them as fields. Checkboxes and switches keep the stronger edge because
-   their outline is the whole control. */
-[data-theme^=clean] {
-    --typo3-input-border-color: var(--clean-input-border);
-}
-
+/* Checkboxes and switches keep the stronger edge; text fields use the light one.
+   Core derives the check border on the .form-check wrapper, so it is set there too. */
+[data-theme^=clean] .form-check,
 [data-theme^=clean] .form-check-input {
     --typo3-input-border-color: var(--clean-field-border);
 }

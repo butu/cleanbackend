@@ -12,6 +12,12 @@
     border-top-color: var(--clean-border);
 }
 
+/* The list box itself is invisible on the sheet, so an inset heading looked
+   misaligned against the page title and search field above it. */
+[data-theme^=clean] .recordlist-heading {
+    padding-inline: 0;
+}
+
 [data-theme^=clean] .recordlist-heading-title {
     font-size: .9375rem;
     font-weight: 600;
@@ -89,9 +95,7 @@
 [data-theme^=clean] .recordlist .col-control .btn-group > .btn,
 [data-theme^=clean] .recordlist .col-control .btn-group > .dropdown > .btn,
 [data-theme^=clean] .recordlist .col-control .btn-group.dropdown > .btn {
-    --typo3-btn-bg: transparent;
     --typo3-btn-border-color: transparent;
-    --typo3-btn-hover-bg: var(--clean-ghost-hover);
     --typo3-btn-hover-border-color: transparent;
     display: inline-flex;
     align-items: center;
@@ -111,12 +115,11 @@
 /* Keyboard focus and links: the same 2px accent ring as the buttons elsewhere. */
 [data-theme^=clean] .recordlist a:focus-visible,
 [data-theme^=clean] .recordlist .dropdown-toggle-link:focus-visible {
-    outline: 2px solid light-dark(var(--token-color-primary-70), var(--token-color-primary-30));
+    outline: 2px solid var(--clean-focus);
     outline-offset: 2px;
     border-radius: var(--clean-radius-sm);
 }
 
-/* Search bar above the tables */
 [data-theme^=clean] .recordsearchbox-container {
     margin-bottom: 1.5rem;
 }
@@ -125,14 +128,13 @@
     max-width: 40rem;
 }
 
-/* Pagination row inside the table */
 [data-theme^=clean] .recordlist .pagination {
     --typo3-pagination-bg: var(--clean-fill);
     --typo3-pagination-border-color: transparent;
     --typo3-pagination-hover-bg: var(--clean-fill-hover);
     --typo3-pagination-hover-border-color: transparent;
     --typo3-pagination-border-radius: var(--clean-radius-sm);
-    --typo3-pagination-focus-border-color: light-dark(var(--token-color-primary-70), var(--token-color-primary-30));
+    --typo3-pagination-focus-border-color: var(--clean-focus);
     align-items: center;
 }
 

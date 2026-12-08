@@ -1,9 +1,3 @@
-/*
- * Clean backend theme for TYPO3 v14.
- * Works almost entirely through the core design tokens, so core markup changes
- * rarely break it. Every rule is scoped to [data-theme^=clean].
- */
-
 [data-theme^=clean] {
     --clean-chrome: #202226;
     --clean-chrome-hover: #2b2e33;
@@ -14,11 +8,11 @@
     --clean-chrome-dark-active: #2c2f35;
     --clean-accent: hsl(217 72% 44%);
     --clean-border: light-dark(#e6e9f0, #33373e);
-    /* Fields keep a real edge: 3:1 against the surface is what makes an empty
-       input findable. Buttons are identified by their label and use a fill. */
-    --clean-field-border: light-dark(#8f95a2, #737a86);
-    /* Text fields: as quiet as the rich text frame; label and fill mark them. */
-    --clean-input-border: light-dark(#d3d7df, #40454d);
+    /* Checkboxes, switches and empty slots keep a 3:1 edge because their outline
+       is the whole control. Buttons are identified by their label and use a fill. */
+    --clean-field-border: light-dark(#838996, #7c838f);
+    /* Text fields: as quiet as the rich text frame; the label above marks them. */
+    --clean-input-border: light-dark(#c4c9d2, #40454d);
     --clean-fill: light-dark(#eef0f4, #2f3339);
     --clean-fill-hover: light-dark(#e2e5ec, #3a3f46);
     /* Elevation replaces outlines: cards rest on a faint lift, overlays float.
@@ -31,14 +25,16 @@
     --clean-ghost-hover: light-dark(#e9ecf2, var(--token-color-neutral-80));
     --clean-canvas: light-dark(#f6f7fa, #1b1d21);
     --clean-surface: light-dark(#ffffff, #24272c);
-    --clean-muted: light-dark(#6b7287, #9aa2ba);
+    --clean-muted: light-dark(#575e72, #9aa2ba);
     --clean-radius: .5rem;
     --clean-radius-sm: .375rem;
+    /* Focus rings need 3:1 against both light and dark surfaces. */
+    --clean-focus: light-dark(var(--token-color-primary-70), var(--token-color-primary-30));
 
     /* Core derives all primary shades from this base. A bright accent at the core's
        default 40% lightness fails white-text contrast, so states use darker steps. */
     --token-color-primary-base: var(--clean-accent);
-    --typo3-state-primary-bg: light-dark(var(--token-color-primary-70), var(--token-color-primary-70));
+    --typo3-state-primary-bg: var(--token-color-primary-70);
     --typo3-state-primary-border-color: var(--token-color-primary-75);
     --typo3-state-primary-hover-bg: var(--token-color-primary-75);
     --typo3-state-primary-hover-border-color: var(--token-color-primary-80);
@@ -48,6 +44,8 @@
 
     --typo3-font-family-sans-serif: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --typo3-header-font-family: var(--typo3-font-family-sans-serif);
+    /* Bootstrap-based parts (dashboard) otherwise fall back to core's Verdana stack. */
+    --bs-font-sans-serif: var(--typo3-font-family-sans-serif);
     --typo3-font-size: .8125rem;
     --typo3-font-size-small: .75rem;
     /* Regular controls 40px, small controls 32px, both with 13px text. */
@@ -56,10 +54,12 @@
     --typo3-input-sm-font-size: .8125rem;
     --typo3-input-sm-padding-y: .3125rem;
     --typo3-input-sm-padding-x: .75rem;
-    --typo3-input-border-color: var(--clean-field-border);
+    --typo3-input-border-color: var(--clean-input-border);
 
     --typo3-surface-base: var(--clean-canvas);
     --typo3-surface-container-lowest: var(--clean-surface);
+    /* Core's neutral grey for components (clipboard, empty states) clashes with the tinted canvas. */
+    --typo3-surface-container-low: var(--clean-canvas);
     --typo3-surface-bright: var(--clean-surface);
 
     --typo3-component-border-radius: var(--clean-radius);
@@ -75,10 +75,8 @@
     --typo3-scaffold-sidebar-border-width: 0;
     --typo3-scaffold-sidebar-expanded-width: 232px;
 
-    --typo3-table-padding-y: .875rem;
-    --typo3-table-padding-x: 1rem;
-    --typo3-panel-header-bg: transparent;
-    --typo3-recordlist-header-bg: transparent;
+    /* Cards fill their column; the gap between columns comes from the table spacing. */
+    --pagemodule-grid-inner-spacing: 0px;
 }
 
 /* Header and sidebar force a dark scheme, where light-dark() would always pick
@@ -191,11 +189,6 @@
     }
 }
 
-/* Small buttons in toolbars use the same 13px/32px control size as forms. */
-[data-theme^=clean] .module-docheader,
-[data-theme^=clean] .recordlist-heading {
-}
-
 /* Docheader: no rule at rest; core's scroll-driven shadow separates it once
    content scrolls underneath. */
 [data-theme^=clean] .module-docheader-navigation,
@@ -247,9 +240,22 @@
     --typo3-alert-border-color: transparent;
 }
 
+/* Core shrinks the message below body size, which made it the hardest text to read. */
+[data-theme^=clean] .alert-message {
+    font-size: inherit;
+}
+
 /* Submenu entries are already indented; the extra guide line is noise. */
 [data-theme^=clean] .modulemenu-group-container .modulemenu-group-container::before {
     display: none;
+}
+
+/* Every module title keeps the same distance to what follows; the edit form's
+   record identity line brings its own margin. */
+[data-theme^=clean] .module-body-container > h1:not(:has(+ .recordidentity)),
+[data-theme^=clean] .filelist-main > h1,
+[data-theme^=clean] .module-body-container > typo3-backend-editable-page-title {
+    margin-bottom: 1.5rem;
 }
 
 /* The body padding already separates title and docheader; core adds another 2rem. */
@@ -263,6 +269,7 @@
    transparent 1px so heights match the bordered form fields. */
 [data-theme^=clean] .btn {
     --typo3-btn-border-radius: var(--clean-radius-sm);
+    --typo3-btn-focus-border-color: var(--clean-focus);
     font-weight: 500;
     box-shadow: none;
 }
@@ -295,7 +302,7 @@
 }
 
 /* With ghost buttons around it, Save must carry the primary emphasis. */
-[data-theme^=clean] .module-docheader-buttons .btn-default[name="_savedok"] {
+[data-theme^=clean] .module-docheader-buttons .btn-default:is([name="_savedok"], [name="data[save]"]) {
     --typo3-btn-bg: var(--typo3-state-primary-bg);
     --typo3-btn-border-color: var(--typo3-state-primary-border-color);
     --typo3-btn-color: var(--typo3-state-primary-color);
@@ -304,7 +311,7 @@
     --typo3-btn-hover-color: var(--typo3-state-primary-color);
 }
 
-/* Tabs: a segmented control in the same language as buttons (edge, radius),
+/* Tabs: a segmented control in the same language as buttons (fill, radius),
    so they read as switchable views rather than underlined text. */
 [data-theme^=clean] .nav-tabs {
     --typo3-nav-border-width: 0px;
@@ -351,19 +358,25 @@
     --typo3-btn-hover-border-color: transparent;
 }
 
-/* Page module: content elements as clean cards. */
+/* Page module: content elements as white cards; cells outside the tray stay transparent. */
 [data-theme^=clean] .t3-grid-container,
 [data-theme^=clean] .t3js-page-columns {
     --pagemodule-element-bg: var(--clean-surface);
     --pagemodule-element-border-color: transparent;
     --pagemodule-element-border-radius: var(--clean-radius);
+    --pagemodule-grid-cell-bg: transparent;
 }
 
+/* Pull the grid out by its outer border-spacing so cards line up with the page
+   title and keep the same title gap as other modules. */
 [data-theme^=clean] .t3-grid-container {
+    margin-inline: calc(var(--pagemodule-grid-spacing) * -1);
+    margin-block-start: calc(var(--pagemodule-grid-spacing) * -1);
     border: 0;
 }
 
 [data-theme^=clean] .t3-page-ce-element {
+    margin-bottom: 0;
     box-shadow: var(--clean-shadow-card);
     transition: box-shadow .15s ease;
 }
@@ -390,9 +403,6 @@
    columns the button wraps below the title instead of overlapping it. */
 [data-theme^=clean] .t3-page-column:has(> .t3-page-ce-wrapper) > .t3-page-column-header {
     float: inline-start;
-    display: flex;
-    align-items: center;
-    gap: .125rem;
     min-height: 1.875rem;
     margin-block: 0 .75rem;
     margin-inline: 0 .5rem;
@@ -492,10 +502,6 @@
     margin-block-end: var(--clean-ce-gap);
 }
 
-[data-theme^=clean] .t3-page-ce-element {
-    margin-bottom: 0;
-}
-
 /* Absolute so revealing the control never shifts the cards. */
 [data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-actions {
     position: absolute;
@@ -584,7 +590,8 @@
     --typo3-recordlist-header-bg: var(--clean-surface);
 }
 
-/* Row actions: ghost icons, faded until the row is hovered or focused. */
+/* Row actions: ghost icons, faded until the row is hovered or focused; at rest
+   they still need 3:1 non-text contrast. */
 [data-theme^=clean] .col-control .btn-group > .btn,
 [data-theme^=clean] .col-control .btn-group > .dropdown > .btn {
     --typo3-btn-bg: transparent;
@@ -597,7 +604,7 @@
 
 @media (hover: hover) and (pointer: fine) {
     [data-theme^=clean] .col-control > .btn-group {
-        opacity: .35;
+        opacity: .6;
         transition: opacity .15s ease;
     }
 
@@ -667,14 +674,8 @@
     min-width: 0;
 }
 
-/* Cells outside the tray stay transparent. */
-[data-theme^=clean] .t3-grid-container,
-[data-theme^=clean] .t3js-page-columns {
-    --pagemodule-grid-cell-bg: transparent;
-}
-
-/* Content element card: header row, body below; the bold title and spacing
-   divide them, so no hairline. */
+/* Containers keep the stacked card: header row, body below; the bold title
+   and spacing divide them, so no hairline. */
 [data-theme^=clean] .t3-page-ce-header {
     align-items: center;
     min-height: 3rem;
@@ -712,16 +713,14 @@
    visible at a glance. Without the white surface and lift the card sinks into
    the tray, so "not on the page" reads before the text does. */
 [data-theme^=clean] .t3-page-ce-hidden .t3-page-ce-element {
-    --clean-hidden-edge: var(--clean-field-border);
     opacity: 1;
     border-color: transparent;
     box-shadow: none;
     background-color: transparent;
-    background-image: repeating-linear-gradient(-45deg, var(--clean-hidden-edge) 0 2px, transparent 2px 6px);
+    background-image: repeating-linear-gradient(-45deg, var(--clean-field-border) 0 2px, transparent 2px 6px);
     background-size: 6px 100%;
     background-repeat: no-repeat;
 }
-
 
 [data-theme^=clean] .t3-page-ce-hidden .t3-page-ce-body {
     color: var(--clean-muted);
@@ -764,7 +763,7 @@
     }
 
     /* At rest the insert button is a quiet neutral dot on the seam; the accent
-       line only appears for the card under the pointer or keyboard. */
+       line only marks the insert position while the "+" itself is targeted. */
     [data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-actions::before {
         opacity: 0;
         transition: opacity .15s ease;
@@ -774,12 +773,11 @@
         --typo3-btn-color: var(--clean-muted);
     }
 
-    /* Nested elements (containers) reveal only their own control, not the parent's. */
-    [data-theme^=clean] .t3-page-ce:hover:not(:has(.t3-page-ce:hover)) > .t3-page-ce-actions::before,
-    [data-theme^=clean] .t3-page-ce:focus-within:not(:has(.t3-page-ce:focus-within)) > .t3-page-ce-actions::before {
+    [data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-actions:has(> .btn:hover, > .btn:focus-visible)::before {
         opacity: 1;
     }
 
+    /* Nested elements (containers) colour only their own control, not the parent's. */
     [data-theme^=clean] .t3-page-ce:hover:not(:has(.t3-page-ce:hover)) > .t3-page-ce-actions > .btn,
     [data-theme^=clean] .t3-page-ce:focus-within:not(:has(.t3-page-ce:focus-within)) > .t3-page-ce-actions > .btn {
         --typo3-btn-color: var(--clean-insert-color);
@@ -807,7 +805,7 @@
 
 /* Language comparison: each language gets a header card like a tab head. */
 [data-theme^=clean] .t3-page-column-lang-name {
-    padding: 1rem 1.25rem !important;
+    padding: 1rem !important;
     background: var(--clean-fill);
     border: 0;
     border-radius: var(--clean-radius);
@@ -822,14 +820,18 @@
     display: none;
 }
 
+[data-theme^=clean] .t3-page-column-lang-name .mt-2 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
 [data-theme^=clean] .t3-page-column-lang-name .mt-2 .btn-default {
     --typo3-btn-bg: var(--clean-surface);
 }
 
-/*
- * Focus variant for editors: hides technical controls and identifiers that only
- * matter to integrators. Same look as "clean", less on screen.
- */
+/* Focus variant for editors: same look, minus controls and identifiers that
+   only matter to integrators. */
 [data-theme=clean-focus] .module-docheader-buttons .btn:has(.icon-actions-system-cache-clear),
 [data-theme=clean-focus] .module-docheader-buttons .btn:has(.icon-actions-refresh),
 [data-theme=clean-focus] .module-docheader-buttons .btn:has(.icon-actions-share-alt),
@@ -843,30 +845,10 @@
     display: none;
 }
 
-/* Alignment: every module starts on the same left edge as the docheader. */
-[data-theme^=clean] {
-    /* Cards fill their column; the gap between columns comes from the table spacing. */
-    --pagemodule-grid-inner-spacing: 0px;
-}
-
 /* Core centres normal-width modules while the docheader stays left, so forms
    started mid-screen under left-aligned Save/Close buttons. */
 [data-theme^=clean] .module-layout-normal .module-body-container {
     margin-inline: 0;
-}
-
-/* Pull the grid out by its outer border-spacing so cards line up with the page title. */
-[data-theme^=clean] .t3-grid-container {
-    margin-inline: calc(var(--pagemodule-grid-spacing) * -1);
-}
-
-[data-theme^=clean] .t3-page-column-lang-name {
-    padding: 1rem !important;
-}
-
-/* Accessibility: focus rings must reach 3:1 against both light and dark surfaces. */
-[data-theme^=clean] .btn {
-    --typo3-btn-focus-border-color: light-dark(var(--token-color-primary-70), var(--token-color-primary-30));
 }
 
 [data-theme^=clean] .btn:focus-visible,
@@ -882,15 +864,8 @@
 }
 
 [data-theme^=clean] .node:focus-visible {
-    outline: 2px solid light-dark(var(--token-color-primary-70), var(--token-color-primary-30)) !important;
+    outline: 2px solid var(--clean-focus) !important;
     outline-offset: -2px;
-}
-
-/* Faded row actions still need 3:1 non-text contrast at rest. */
-@media (hover: hover) and (pointer: fine) {
-    [data-theme^=clean] .col-control > .btn-group {
-        opacity: .6;
-    }
 }
 
 /* Forced colours drop tinted backgrounds and shadows, which carry selection,
@@ -922,8 +897,7 @@
         outline: 2px solid Highlight !important;
     }
 
-    [data-theme^=clean] .t3-page-column:has(> .t3-page-ce-wrapper),
-    [data-theme^=clean] .t3-page-ce-element {
+    [data-theme^=clean] .t3-page-column:has(> .t3-page-ce-wrapper) {
         border-color: CanvasText;
     }
 
@@ -948,8 +922,7 @@
     [data-theme^=clean] .dropdown-menu,
     [data-theme^=clean] .contextual-record-edit,
     [data-theme^=clean] .t3-page-column-lang-name,
-    [data-theme^=clean] .form-text .badge,
-    .clean-preview__chips > li {
+    [data-theme^=clean] .form-text .badge {
         border: 1px solid CanvasText;
     }
 }
@@ -960,82 +933,6 @@
     [data-theme^=clean] *::after {
         transition-duration: 0s !important;
     }
-}
-
-/* Opt-in preview vocabulary for content element backend previews, so projects
-   get a consistent card body without shipping their own backend CSS. */
-.clean-preview__head > p,
-.clean-preview__text,
-.clean-preview__meta {
-    margin: 0;
-}
-
-.clean-preview__eyebrow {
-    font-size: .6875rem;
-    font-weight: 600;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: var(--clean-muted, #6b7287);
-}
-
-.clean-preview__title {
-    font-weight: 600;
-}
-
-.clean-preview__sub,
-.clean-preview__meta {
-    color: var(--clean-muted, #6b7287);
-}
-
-.clean-preview__text {
-    max-width: 65ch;
-}
-
-.clean-preview__text + *,
-.clean-preview__chips + *,
-.clean-preview__media + *,
-.clean-preview__thumbs + * {
-    margin-top: .5rem;
-}
-
-.clean-preview__media {
-    display: flex;
-    gap: .75rem;
-    align-items: flex-start;
-}
-
-.clean-preview__thumbs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .375rem;
-}
-
-.clean-preview__media img,
-.clean-preview__thumbs img {
-    display: block;
-    flex: none;
-    border-radius: .25rem;
-    object-fit: cover;
-}
-
-.clean-preview__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .375rem;
-    margin: .5rem 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.clean-preview__chips:empty {
-    display: none;
-}
-
-.clean-preview__chips > li {
-    padding: .125rem .5rem;
-    background: var(--clean-fill);
-    border-radius: 999px;
-    font-size: .75rem;
 }
 
 /* A project wordmark already names the site; the link keeps its title attribute
