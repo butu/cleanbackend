@@ -1,0 +1,2 @@
+# Default theme for users who have not picked one in their user settings.
+setup.fields.theme = clean

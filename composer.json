@@ -1,0 +1,16 @@
+{
+    "name": "bu2media/clean-backend",
+    "type": "typo3-cms-extension",
+    "description": "Clean, modern backend theme and editor preset for TYPO3 v14",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": "^8.2",
+        "typo3/cms-backend": "^14.3",
+        "typo3/cms-core": "^14.3"
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "clean_backend"
+        }
+    }
+}
