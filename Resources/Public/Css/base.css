@@ -14,10 +14,10 @@
     --clean-chrome-dark-active: #2c2f35;
     --clean-accent: hsl(217 72% 44%);
     --clean-border: light-dark(#e6e9f0, #33373e);
-    /* Buttons need a firmer edge than surface hairlines to read as clickable. */
-    --clean-btn-border: light-dark(#cdd3df, #454a52);
-    /* Field and checkbox edges must reach 3:1 against the surface to be found at all. */
-    --clean-field-border: light-dark(#858b9b, #737a86);
+    /* One edge for every control so fields and buttons read as one family;
+       3:1 against the surface keeps field boundaries findable. */
+    --clean-field-border: light-dark(#8f95a2, #737a86);
+    --clean-btn-border: var(--clean-field-border);
     --clean-accent-tint: light-dark(#e7effd, #1d2d4a);
     --clean-accent-text: light-dark(#1a4fb3, #a9c6ff);
     --clean-ghost-hover: light-dark(#e9ecf2, var(--token-color-neutral-80));
@@ -42,9 +42,12 @@
     --typo3-header-font-family: var(--typo3-font-family-sans-serif);
     --typo3-font-size: .8125rem;
     --typo3-font-size-small: .75rem;
-    /* One control height (about 32px at 13px text) for fields and buttons. */
+    /* Regular controls 40px, small controls 32px, both with 13px text. */
     --typo3-input-font-size: .8125rem;
-    --typo3-input-padding-y: .3125rem;
+    --typo3-input-padding-y: .5625rem;
+    --typo3-input-sm-font-size: .8125rem;
+    --typo3-input-sm-padding-y: .3125rem;
+    --typo3-input-sm-padding-x: .75rem;
     --typo3-input-border-color: var(--clean-field-border);
 
     --typo3-surface-base: var(--clean-canvas);
@@ -183,8 +186,6 @@
 /* Small buttons in toolbars use the same 13px/32px control size as forms. */
 [data-theme^=clean] .module-docheader,
 [data-theme^=clean] .recordlist-heading {
-    --typo3-input-sm-font-size: var(--typo3-font-size);
-    --typo3-input-sm-padding-x: .75rem;
 }
 
 /* Docheader: one quiet bar; action buttons are ghost buttons until hovered. */
@@ -208,6 +209,43 @@
 [data-theme^=clean] typo3-backend-editable-page-title {
     font-weight: 700;
     letter-spacing: -.01em;
+}
+
+/* Core stretches the title to full width, which parks the edit pencil at the far
+   right; shrinking the host keeps the pencil next to the text it edits. */
+[data-theme^=clean] typo3-backend-editable-page-title {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: top;
+    --button-hover-bg: var(--clean-ghost-hover);
+    --button-hover-border-color: var(--clean-btn-border);
+    --button-focus-bg: var(--clean-ghost-hover);
+    --button-focus-border-color: var(--clean-accent);
+}
+
+/* The page type repeats what the page tree icon already shows. */
+[data-theme^=clean] .module-body-container > .recordidentity {
+    display: none;
+}
+
+/* Padding alone lands half a pixel short of the 40px field height. */
+[data-theme^=clean] .form-control:not(.form-control-sm, textarea),
+[data-theme^=clean] .form-select:not(.form-select-sm) {
+    min-height: 2.5rem;
+}
+
+/* Callouts often carry the only instruction on an empty module, so they get
+   room and body-size text instead of reading like a footnote. */
+[data-theme^=clean] .callout:not(.callout-sm) {
+    --typo3-callout-padding-y: 1.25rem;
+    --typo3-callout-padding-x: 1.5rem;
+    font-size: .9375rem;
+    line-height: 1.5;
+}
+
+/* Submenu entries are already indented; the extra guide line is noise. */
+[data-theme^=clean] .modulemenu-group-container .modulemenu-group-container::before {
+    display: none;
 }
 
 /* The body padding already separates title and docheader; core adds another 2rem. */
@@ -742,6 +780,12 @@
 [data-theme=clean-focus] .module-docheader-buttons .btn:has(.icon-actions-refresh),
 [data-theme=clean-focus] .module-docheader-buttons .btn:has(.icon-actions-share-alt),
 [data-theme=clean-focus] .recordidentity-id {
+    display: none;
+}
+
+/* Hiding only the share button leaves its empty group, and the toolbar gap after
+   it pushes the last button off the edge shared with the language switch. */
+[data-theme=clean-focus] .module-docheader-buttons .btn-group:has(> .btn .icon-actions-share-alt) {
     display: none;
 }
 
