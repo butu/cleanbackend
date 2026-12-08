@@ -82,11 +82,19 @@ selection and the insertion line stay visible.
 
 ## Installation
 
-The extension is the Composer package `bu2media/clean-backend` with the extension key `clean_backend`. If it lives
-in the project folder `packages/` and that folder is registered as a path repository, this is enough:
+The extension is the Composer package `bu2media/clean-backend` with the extension key `clean_backend`. It is not on
+Packagist yet, so add the GitHub repository to the project's `composer.json`:
+
+```json
+"repositories": [
+    { "type": "vcs", "url": "https://github.com/butu/cleanbackend" }
+]
+```
+
+Then require it:
 
 ```bash
-composer require bu2media/clean-backend:@dev
+composer require bu2media/clean-backend:dev-main
 ```
 
 Then clear the cache. The theme is active right away for every user who has not chosen a theme of their own.
