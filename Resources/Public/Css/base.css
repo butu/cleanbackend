@@ -367,7 +367,7 @@
 /* Each column is a tinted tray: page, area and element read as three levels.
    Only normal view has the wrapper; language comparison keeps one cell per element. */
 [data-theme^=clean] .t3-page-column:has(> .t3-page-ce-wrapper) {
-    --pagemodule-grid-cell-bg: var(--clean-canvas);
+    --pagemodule-grid-cell-bg: var(--clean-fill);
     --pagemodule-grid-cell-border-radius: .75rem;
     padding: .75rem;
     border: 0;
@@ -800,7 +800,7 @@
 /* Language comparison: each language gets a header card like a tab head. */
 [data-theme^=clean] .t3-page-column-lang-name {
     padding: 1rem 1.25rem !important;
-    background: var(--clean-canvas);
+    background: var(--clean-fill);
     border: 0;
     border-radius: var(--clean-radius);
     vertical-align: top;
