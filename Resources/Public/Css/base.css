@@ -13,6 +13,9 @@
     --clean-border: light-dark(#e6e9f0, var(--token-color-neutral-80));
     /* Buttons need a firmer edge than surface hairlines to read as clickable. */
     --clean-btn-border: light-dark(#cdd3df, var(--token-color-neutral-70));
+    --clean-accent-tint: light-dark(#e7effd, #1d2d4a);
+    --clean-accent-text: light-dark(#1a4fb3, #a9c6ff);
+    --clean-ghost-hover: light-dark(#e9ecf2, var(--token-color-neutral-80));
     --clean-canvas: light-dark(#f6f7fa, var(--token-color-neutral-88));
     --clean-surface: light-dark(#ffffff, var(--token-color-neutral-92));
     --clean-muted: light-dark(#6b7287, #9aa2ba);
@@ -112,8 +115,8 @@
 [data-theme^=clean] typo3-backend-navigation-component-pagetree,
 [data-theme^=clean] typo3-backend-navigation-component-filestoragetree {
     --tree-bg: var(--clean-surface);
-    --tree-node-selected-bg: light-dark(#e7effd, #1d2d4a);
-    --tree-node-selected-color: light-dark(#1a4fb3, #a9c6ff);
+    --tree-node-selected-bg: var(--clean-accent-tint);
+    --tree-node-selected-color: var(--clean-accent-text);
     --tree-node-selected-border-color: transparent;
     --tree-node-hover-bg: light-dark(#f1f3f7, #2a2d31);
     --tree-node-hover-border-color: transparent;
@@ -213,10 +216,9 @@
     --typo3-nav-border-color: var(--clean-border);
 }
 
-/* Page module: columns as soft canvas, content elements as clean cards. */
+/* Page module: content elements as clean cards. */
 [data-theme^=clean] .t3-grid-container,
 [data-theme^=clean] .t3js-page-columns {
-    --pagemodule-grid-cell-bg: var(--clean-canvas);
     --pagemodule-element-bg: var(--clean-surface);
     --pagemodule-element-border-color: var(--clean-border);
     --pagemodule-element-border-radius: var(--clean-radius);
@@ -236,22 +238,188 @@
     box-shadow: 0 2px 8px light-dark(rgba(27, 36, 64, .06), rgba(0, 0, 0, .3));
 }
 
-/* "Create new content" is the most repeated control on the page; keep it subtle. */
-[data-theme^=clean] .t3-page-ce-actions .btn-default {
-    --typo3-btn-bg: var(--clean-surface);
-    --typo3-btn-border-color: var(--clean-btn-border);
-    --typo3-btn-color: var(--clean-muted);
-    --typo3-btn-hover-bg: var(--clean-surface);
-    --typo3-btn-hover-border-color: var(--clean-btn-border);
-    --typo3-btn-hover-color: var(--token-color-primary-70);
+/* Each column is a tinted tray: page, area and element read as three levels.
+   Only normal view has the wrapper; language comparison keeps one cell per element. */
+[data-theme^=clean] .t3-page-column:has(> .t3-page-ce-wrapper) {
+    --pagemodule-grid-cell-bg: var(--clean-canvas);
+    --pagemodule-grid-cell-border-radius: .75rem;
+    padding: .75rem;
+    border: 1px solid var(--clean-border);
 }
 
+[data-theme^=clean] .t3-page-column {
+    --clean-ce-gap: .625rem;
+    --clean-insert-color: light-dark(var(--clean-accent), var(--token-color-primary-30));
+}
+
+/* Area header: the title floats left and the add button right, so in narrow
+   columns the button wraps below the title instead of overlapping it. */
+[data-theme^=clean] .t3-page-column:has(> .t3-page-ce-wrapper) > .t3-page-column-header {
+    float: inline-start;
+    display: flex;
+    align-items: center;
+    gap: .125rem;
+    min-height: 1.875rem;
+    margin-block: 0 .75rem;
+    margin-inline: 0 .5rem;
+}
+
+/* Title and edit icon share one row in every view; core stacks them. */
 [data-theme^=clean] .t3-page-column-header {
-    font-size: .75rem;
+    display: flex;
+    align-items: center;
+    gap: .125rem;
+}
+
+/* Language comparison: one table row per element, so the core's 1rem card
+   margins add up to large gaps; the add button aligns with the title. */
+[data-theme^=clean] .t3-grid-cell:not(:has(> .t3-page-ce-wrapper)) > .t3-page-ce {
+    margin-block: .3125rem;
+}
+
+[data-theme^=clean] .t3-grid-cell:not(:has(> .t3-page-ce-wrapper)) > .t3-page-column-header + .t3-page-ce > .t3-page-ce-actions {
+    text-align: start;
+}
+
+[data-theme^=clean] .t3-page-column-title {
+    order: -1;
+    margin: 0;
+    font-size: .875rem;
     font-weight: 600;
-    letter-spacing: .04em;
-    text-transform: uppercase;
+    color: var(--typo3-text-color-base);
+}
+
+[data-theme^=clean] .t3-page-column-header-icons {
+    position: static;
+    opacity: 1;
+}
+
+[data-theme^=clean] .t3-page-column-header-icons .btn-link {
+    padding: .25rem;
     color: var(--clean-muted);
+}
+
+[data-theme^=clean] .t3-page-column:has(> .t3-page-ce-wrapper) > .t3-page-column-header + .t3-page-ce {
+    float: inline-end;
+    margin: 0 0 .75rem;
+}
+
+[data-theme^=clean] .t3-page-ce-wrapper {
+    clear: both;
+}
+
+[data-theme^=clean] .t3-page-column:has(> .t3-page-ce-wrapper) > .t3-page-column-header + .t3-page-ce > .t3-page-ce-actions {
+    height: auto;
+}
+
+[data-theme^=clean] .t3-page-column:has(> .t3-page-ce-wrapper) > .t3-page-column-header + .t3-page-ce .btn-default {
+    --typo3-btn-bg: var(--clean-surface);
+    --typo3-btn-border-color: var(--clean-btn-border);
+    --typo3-btn-color: var(--typo3-text-color-base);
+    --typo3-btn-hover-bg: var(--clean-surface);
+    --typo3-btn-hover-border-color: var(--clean-insert-color);
+    --typo3-btn-hover-color: var(--clean-insert-color);
+}
+
+/* While dragging, core swaps the button for a drop zone that needs the full width. */
+[data-theme^=clean] .t3-page-column:has(> .t3-page-ce-wrapper) > .t3-page-column-header + .t3-page-ce:has(> .t3-page-ce-dropzone.active) {
+    float: none;
+    clear: both;
+}
+
+/* Empty area: the add action becomes a full-width placeholder. */
+[data-theme^=clean] .t3-page-column:has(> .t3-page-ce-wrapper):not(:has(.t3-page-ce-element)) > .t3-page-column-header + .t3-page-ce {
+    float: none;
+    clear: both;
+    margin: 0;
+}
+
+[data-theme^=clean] .t3-page-column:has(> .t3-page-ce-wrapper):not(:has(.t3-page-ce-element)) > .t3-page-column-header + .t3-page-ce .btn {
+    width: 100%;
+    padding-block: .75rem;
+    border-style: dashed;
+    --typo3-btn-bg: transparent;
+    --typo3-btn-color: var(--clean-muted);
+}
+
+/* Cards stack tightly; the insertion control lives in the gap between them. */
+[data-theme^=clean] .t3-page-ce-wrapper > .t3-page-ce {
+    margin: 0;
+}
+
+/* The last card keeps its gap too, so its insertion control stays inside the tray. */
+[data-theme^=clean] .t3-page-ce-wrapper > .t3-page-ce:has(> .t3-page-ce-element) {
+    margin-block-end: var(--clean-ce-gap);
+}
+
+[data-theme^=clean] .t3-page-ce-element {
+    margin-bottom: 0;
+}
+
+/* Absolute so revealing the control never shifts the cards. */
+[data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-actions {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--clean-ce-gap);
+}
+
+[data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-actions[hidden] {
+    display: none;
+}
+
+[data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-dropzone {
+    margin-top: var(--clean-ce-gap);
+}
+
+[data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-actions::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    border-radius: 1px;
+    background: var(--clean-insert-color);
+}
+
+/* The label stays in the DOM as accessible name; only the icon is drawn. */
+[data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-actions > .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    min-height: 0;
+    padding: 0;
+    font-size: 0;
+    border-radius: 50%;
+    --typo3-btn-bg: var(--clean-surface);
+    --typo3-btn-border-color: var(--clean-insert-color);
+    --typo3-btn-color: var(--clean-insert-color);
+    --typo3-btn-hover-bg: var(--clean-insert-color);
+    --typo3-btn-hover-border-color: var(--clean-insert-color);
+    --typo3-btn-hover-color: var(--clean-surface);
+}
+
+/* Touch devices cannot reveal on hover: reserve room and show a plain button. */
+@media (hover: none), (pointer: coarse) {
+    [data-theme^=clean] .t3-page-column {
+        --clean-ce-gap: 2.25rem;
+    }
+
+    [data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-actions::before {
+        display: none;
+    }
+
+    [data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-actions > .btn {
+        width: 2rem;
+        height: 2rem;
+    }
 }
 
 /* Record list and tables: no zebra, hairline rows, muted header like a data table. */
@@ -288,7 +456,7 @@
     visibility: hidden;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
     [data-theme^=clean] .col-control > .btn-group {
         opacity: .35;
         transition: opacity .15s ease;
@@ -344,7 +512,7 @@
     min-width: 0;
 }
 
-/* Columns sit directly on the sheet; the cards carry the structure. */
+/* Cells outside the tray stay transparent. */
 [data-theme^=clean] .t3-grid-container,
 [data-theme^=clean] .t3js-page-columns {
     --pagemodule-grid-cell-bg: transparent;
@@ -381,7 +549,7 @@
 }
 
 /* Actions appear when they are needed: on hover or keyboard focus of the area. */
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
     [data-theme^=clean] .t3-page-ce-header-right {
         opacity: 0;
         transition: opacity .15s ease;
@@ -392,14 +560,18 @@
         opacity: 1;
     }
 
-    [data-theme^=clean] .t3-page-ce-actions {
+    /* Invisible controls must not catch clicks meant for the neighbouring card. */
+    [data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-actions {
         opacity: 0;
+        pointer-events: none;
         transition: opacity .15s ease;
     }
 
-    [data-theme^=clean] .t3-page-ce:hover > .t3-page-ce-actions,
-    [data-theme^=clean] .t3-page-ce-actions:focus-within {
+    /* Nested elements (containers) reveal only their own control, not the parent's. */
+    [data-theme^=clean] .t3-page-ce:hover:not(:has(.t3-page-ce:hover)) > .t3-page-ce-actions,
+    [data-theme^=clean] .t3-page-ce:focus-within:not(:has(.t3-page-ce:focus-within)) > .t3-page-ce-actions {
         opacity: 1;
+        pointer-events: auto;
     }
 }
 
@@ -435,19 +607,6 @@
 [data-theme=clean-focus] .recordidentity-id,
 [data-theme=clean-focus] .t3-page-ce-header-left {
     display: none;
-}
-
-/* New-page doktype icons only when the tree toolbar is in use. */
-@media (hover: hover) {
-    [data-theme=clean-focus] .tree-toolbar__submenu-items {
-        opacity: 0;
-        transition: opacity .15s ease;
-    }
-
-    [data-theme=clean-focus] .tree-toolbar:hover .tree-toolbar__submenu-items,
-    [data-theme=clean-focus] .tree-toolbar:focus-within .tree-toolbar__submenu-items {
-        opacity: 1;
-    }
 }
 
 /* Alignment: every module starts on the same left edge as the docheader. */
@@ -493,7 +652,7 @@
 }
 
 /* Faded row actions still need 3:1 non-text contrast at rest. */
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
     [data-theme^=clean] .col-control > .btn-group {
         opacity: .6;
     }

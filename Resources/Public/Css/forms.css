@@ -1,0 +1,99 @@
+/* Long lines and 1100px wide inputs are hard to scan; one readable column
+   also gives every field the same width. */
+[data-theme^=clean] .typo3-TCEforms {
+    max-width: 60rem;
+}
+
+/* Content Blocks render each field as its own section, so a rule between every
+   section turns one form into a stack of mini forms. Only titled sections,
+   which start a new group, keep the divider. */
+[data-theme^=clean] .form-section {
+    --typo3-form-section-padding-y: .625rem;
+}
+
+[data-theme^=clean] .form-section + .form-section {
+    border-top: 0;
+}
+
+[data-theme^=clean] .form-section:has(> .form-section-headline) {
+    padding-top: 1.25rem;
+}
+
+[data-theme^=clean] .form-section + .form-section:has(> .form-section-headline) {
+    margin-top: .875rem;
+    border-top: 1px solid var(--clean-border);
+}
+
+[data-theme^=clean] .tab-pane > .form-section:first-child {
+    padding-top: .25rem;
+}
+
+/* Group titles often repeat the tab name ("General"), so they act as quiet
+   labels rather than competing headings. */
+[data-theme^=clean] .form-section-headline {
+    margin-bottom: .75rem;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--clean-muted);
+}
+
+[data-theme^=clean] .form-label {
+    font-weight: 600;
+}
+
+/* TCA "size" gives each text field a different inline max-width, which reads
+   as meaningless hierarchy. Text and link fields fill the column; dates and
+   numbers keep their compact width. */
+[data-theme^=clean] .form-control-wrap[style*="max-width"]:has(.form-control-clearable-wrapper, .t3js-form-field-link, textarea):not(:has([data-date-type], input[type=number])) {
+    max-width: none !important;
+}
+
+/* Inline records (IRRE): separate white cards like content elements in the
+   page module instead of a grey slab of joined rows. */
+[data-theme^=clean] .form-irre-object.panel {
+    --typo3-panel-bg: var(--clean-surface);
+    --typo3-panel-border-color: var(--clean-border);
+    --typo3-panel-header-bg: var(--clean-surface);
+    --typo3-panel-border-radius-top: var(--clean-radius);
+    --typo3-panel-border-radius-bottom: var(--clean-radius);
+}
+
+[data-theme^=clean] .panel-group > .form-irre-object.panel + .form-irre-object.panel {
+    margin-top: .5rem;
+}
+
+[data-theme^=clean] .form-irre-object .panel-heading {
+    padding-block: .5rem;
+}
+
+[data-theme^=clean] .form-irre-object .panel-actions .btn {
+    --typo3-btn-bg: var(--clean-surface);
+}
+
+/* Disabled move buttons render as empty boxes and break the button rhythm. */
+[data-theme^=clean] .form-irre-object .panel-actions .btn.disabled {
+    visibility: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    [data-theme^=clean] .form-irre-object .panel-actions {
+        opacity: .6;
+    }
+
+    [data-theme^=clean] .form-irre-object > .panel-heading:hover .panel-actions,
+    [data-theme^=clean] .form-irre-object > .panel-heading:focus-within .panel-actions {
+        opacity: 1;
+    }
+}
+
+/* Editors reorder by drag handle and add via the list's own button; info,
+   per-row add and arrow buttons are redundant for them. The handle shares
+   their button group, so the buttons go one by one. */
+[data-theme=clean-focus] .form-irre-object .panel-actions [data-action=infowindow],
+[data-theme=clean-focus] .form-irre-object .panel-actions .t3js-create-new-button,
+[data-theme=clean-focus] .form-irre-object .panel-actions .btn:has(.icon-actions-move-up, .icon-actions-move-down),
+[data-theme=clean-focus] .form-irre-object .panel-actions .btn.disabled {
+    display: none;
+}

@@ -7,8 +7,8 @@ options {
     alertPopups = 254
 
     contextMenu.table {
-        pages.disableItems = qrcode,copyRelease,cutRelease,pagesNewMultiple,mountAsTreeRoot,showInMenus,hideInMenus,clearCache
-        tt_content.disableItems = copyRelease,cutRelease,history
+        pages.disableItems = info,qrcode,copyRelease,cutRelease,pagesNewMultiple,mountAsTreeRoot,showInMenus,hideInMenus,clearCache
+        tt_content.disableItems = info,copyRelease,cutRelease,history
     }
 }
 
@@ -23,6 +23,9 @@ setup.fields {
     copyLevels.disabled = 1
     resetConfiguration.disabled = 1
 }
+
+# Editors work on pages, so they start in the page module instead of an empty dashboard.
+setup.override.startModule = web_layout
 
 # Page TSconfig overrides via user TSconfig: technical fields editors never need.
 page {

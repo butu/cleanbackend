@@ -1,0 +1,209 @@
+[data-theme^=clean] .recordlist {
+    --typo3-recordlist-padding-y: .75rem;
+    --typo3-recordlist-padding-x: 1rem;
+    border-radius: var(--clean-radius);
+}
+
+[data-theme^=clean] .recordlist + .recordlist {
+    margin-top: 1.5rem;
+}
+
+[data-theme^=clean] .recordlist .table-fit {
+    border-top-color: var(--clean-border);
+}
+
+[data-theme^=clean] .recordlist-heading-title {
+    font-size: .9375rem;
+    font-weight: 600;
+}
+
+[data-theme^=clean] .recordlist-heading-title a {
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--clean-radius-sm);
+}
+
+[data-theme^=clean] .recordlist-heading-title a:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+[data-theme^=clean] .recordlist-heading-title a .icon {
+    color: var(--clean-muted);
+}
+
+[data-theme^=clean] .recordlist-heading-actions .btn {
+    --typo3-btn-bg: var(--clean-surface);
+    --typo3-btn-border-color: var(--clean-btn-border);
+    --typo3-btn-hover-bg: var(--clean-canvas);
+    --typo3-btn-hover-border-color: var(--clean-btn-border);
+}
+
+/* Table head: smaller, muted labels so the record titles carry the weight. */
+[data-theme^=clean] .recordlist .table > thead > tr > th {
+    font-size: var(--typo3-font-size-small);
+    padding-block: .5rem;
+}
+
+[data-theme^=clean] .recordlist .table > thead .dropdown-toggle-link {
+    color: inherit;
+    font-weight: inherit;
+}
+
+[data-theme^=clean] .recordlist .table > tbody > tr > td {
+    vertical-align: middle;
+}
+
+[data-theme^=clean] .recordlist .table > tbody > tr:last-child > td {
+    border-bottom-width: 0;
+}
+
+[data-theme^=clean] .recordlist .col-title a {
+    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+[data-theme^=clean] .recordlist .col-title a:hover {
+    color: var(--clean-accent);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+/* Compact ghost icons: 32px keeps rows comfortable instead of 36px bordered buttons. */
+[data-theme^=clean] .recordlist .col-control .btn-group > .btn,
+[data-theme^=clean] .recordlist .col-control .btn-group > .dropdown > .btn,
+[data-theme^=clean] .recordlist .col-control .btn-group.dropdown > .btn {
+    --typo3-btn-bg: transparent;
+    --typo3-btn-border-color: transparent;
+    --typo3-btn-hover-bg: var(--clean-ghost-hover);
+    --typo3-btn-hover-border-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    min-height: 2rem;
+    padding: 0;
+    /* Button groups square inner corners; these icons stand alone. */
+    border-radius: var(--clean-radius-sm) !important;
+}
+
+[data-theme^=clean] .recordlist .col-control .btn-group {
+    gap: 2px;
+}
+
+/* Keyboard focus and links: the same 2px accent ring as the buttons elsewhere. */
+[data-theme^=clean] .recordlist a:focus-visible,
+[data-theme^=clean] .recordlist .dropdown-toggle-link:focus-visible {
+    outline: 2px solid light-dark(var(--token-color-primary-70), var(--token-color-primary-30));
+    outline-offset: 2px;
+    border-radius: var(--clean-radius-sm);
+}
+
+/* Search bar above the tables */
+[data-theme^=clean] .recordsearchbox-container {
+    margin-bottom: 1.5rem;
+}
+
+[data-theme^=clean] .recordsearchbox-container .input-group {
+    max-width: 40rem;
+}
+
+[data-theme^=clean] .recordsearchbox-container .btn {
+    --typo3-btn-bg: var(--clean-surface);
+    --typo3-btn-border-color: var(--clean-btn-border);
+    --typo3-btn-hover-bg: var(--clean-canvas);
+    --typo3-btn-hover-border-color: var(--clean-btn-border);
+}
+
+/* Pagination row inside the table */
+[data-theme^=clean] .recordlist .pagination {
+    --typo3-pagination-bg: var(--clean-surface);
+    --typo3-pagination-border-color: var(--clean-border);
+    --typo3-pagination-hover-bg: var(--clean-canvas);
+    --typo3-pagination-hover-border-color: var(--clean-btn-border);
+    --typo3-pagination-border-radius: var(--clean-radius-sm);
+    --typo3-pagination-focus-border-color: light-dark(var(--token-color-primary-70), var(--token-color-primary-30));
+    align-items: center;
+}
+
+[data-theme^=clean] .recordlist .pagination .paginator-input {
+    min-height: 0;
+    width: 4rem;
+}
+
+/* Column picker, download and multi-selection are integrator tools; for editors
+   they recede until pointer or keyboard reaches them. */
+[data-theme=clean-focus] .recordlist-heading-actions typo3-recordlist-record-download-button.btn,
+[data-theme=clean-focus] .recordlist-heading-actions typo3-backend-column-selector-button.btn,
+[data-theme=clean-focus] .recordlist-heading-actions .btn:has(.icon-actions-view-list-collapse),
+[data-theme=clean-focus] .recordlist-heading-actions .btn:has(.icon-actions-view-list-expand) {
+    --typo3-btn-bg: transparent;
+    --typo3-btn-border-color: transparent;
+    --typo3-btn-color: var(--clean-muted);
+    --typo3-btn-hover-border-color: var(--clean-btn-border);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    [data-theme=clean-focus] .recordlist tbody .col-checkbox .form-check,
+    [data-theme=clean-focus] .recordlist thead .col-checkbox .dropdown {
+        opacity: 0;
+        transition: opacity .15s ease;
+    }
+
+    [data-theme=clean-focus] .recordlist tbody tr:hover .col-checkbox .form-check,
+    [data-theme=clean-focus] .recordlist tbody tr:focus-within .col-checkbox .form-check,
+    [data-theme=clean-focus] .recordlist tbody .col-checkbox .form-check:has(:checked),
+    [data-theme=clean-focus] .recordlist thead:hover .col-checkbox .dropdown,
+    [data-theme=clean-focus] .recordlist thead .col-checkbox .dropdown:focus-within,
+    [data-theme=clean-focus] .recordlist:has(tbody :checked) .col-checkbox :is(.form-check, .dropdown) {
+        opacity: 1;
+    }
+}
+
+/* Core resolves node and toolbar colours on :root, before the theme's tree
+   background applies, so they are redeclared on the tree hosts. */
+[data-theme^=clean] typo3-backend-navigation-component-pagetree,
+[data-theme^=clean] typo3-backend-navigation-component-filestoragetree {
+    --tree-node-bg: var(--tree-bg);
+    --tree-toolbar-bg: var(--tree-bg);
+    --tree-toolbar-border-color: var(--clean-border);
+    --tree-node-focus-bg: var(--tree-node-hover-bg);
+    --tree-node-focus-border-color: transparent;
+    --tree-node-focus-color: inherit;
+}
+
+[data-theme^=clean] :is(typo3-backend-navigation-component-pagetree, typo3-backend-navigation-component-filestoragetree) .nodes-root {
+    padding: .25rem .5rem;
+}
+
+[data-theme^=clean] :is(typo3-backend-navigation-component-pagetree, typo3-backend-navigation-component-filestoragetree) .node {
+    border-radius: var(--clean-radius-sm);
+}
+
+[data-theme^=clean] :is(typo3-backend-navigation-component-pagetree, typo3-backend-navigation-component-filestoragetree) .node-treeline {
+    opacity: .12;
+}
+
+/* Search field and icon buttons share one height so the toolbar reads as a row. */
+[data-theme^=clean] .tree-toolbar__menu {
+    align-items: center;
+}
+
+[data-theme^=clean] .tree-toolbar__search .form-control {
+    min-height: 2rem;
+    height: 2rem;
+}
+
+[data-theme^=clean] .tree-toolbar__menu > .dropdown > .btn,
+[data-theme^=clean] .tree-toolbar__menu > typo3-backend-content-navigation-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    min-height: 2rem;
+    padding: 0;
+    border-radius: var(--clean-radius-sm);
+}

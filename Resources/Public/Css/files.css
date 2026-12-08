@@ -1,0 +1,11 @@
+/* Tiles sit on the white sheet like cards elsewhere instead of grey slabs. */
+[data-theme^=clean] .resource-tile {
+    --typo3-resource-tile-bg: var(--clean-surface);
+    --typo3-resource-tile-border-color: var(--clean-border);
+    --typo3-resource-tile-border-radius: var(--clean-radius);
+}
+
+[data-theme^=clean] .resource-tile:hover {
+    --typo3-resource-tile-bg-state: var(--clean-canvas);
+    --typo3-resource-tile-border-color: var(--clean-btn-border);
+}

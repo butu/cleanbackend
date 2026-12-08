@@ -1,0 +1,77 @@
+/* Core paints header and body in the grey "active" tone; on the dark frame a
+   white sheet with a hairline header reads calmer and matches the module body. */
+[data-theme^=clean] .modal {
+    --typo3-modal-bg: var(--clean-surface);
+    --typo3-modal-header-bg: var(--clean-surface);
+    --typo3-modal-footer-bg: var(--clean-surface);
+    --typo3-modal-border-color: var(--clean-border);
+    --typo3-modal-border-radius: .75rem;
+}
+
+[data-theme^=clean] .modal-header {
+    border-bottom: 1px solid var(--clean-border);
+}
+
+[data-theme^=clean] .modal-title {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* The wizard lives in a shadow root, so only its custom properties reach it.
+   Items have no resting border there; hover and focus carry the affordance. */
+[data-theme^=clean] typo3-backend-new-record-wizard {
+    --typo3-component-hover-bg: var(--clean-canvas);
+    --typo3-component-hover-border-color: var(--clean-btn-border);
+    --typo3-component-hover-color: var(--typo3-text-color-base);
+    --typo3-component-focus-bg: var(--clean-accent-tint);
+    --typo3-component-focus-border-color: var(--clean-accent);
+    --typo3-component-focus-color: var(--typo3-text-color-base);
+    --typo3-component-active-bg: var(--clean-accent-tint);
+    --typo3-component-active-border-color: var(--clean-accent);
+    --typo3-component-active-color: var(--clean-accent-text);
+    --typo3-list-item-padding-y: .75rem;
+    --typo3-list-item-padding-x: .75rem;
+}
+
+/* Context menu: white flyout with the same item states as the wizard. Core's
+   1px focus outline is too faint to track keyboard movement, so it gets 2px. */
+[data-theme^=clean] typo3-backend-context-menu {
+    --typo3-component-bg: var(--clean-surface);
+    --typo3-component-border-color: var(--clean-border);
+    --typo3-component-border-radius: var(--clean-radius);
+    --typo3-component-hover-bg: var(--clean-canvas);
+    --typo3-component-hover-border-color: transparent;
+    --typo3-component-hover-color: var(--typo3-text-color-base);
+    --typo3-component-focus-bg: var(--clean-accent-tint);
+    --typo3-component-focus-border-color: var(--clean-accent);
+    --typo3-component-focus-color: var(--typo3-text-color-base);
+}
+
+[data-theme^=clean] .context-menu {
+    padding: .25rem;
+}
+
+[data-theme^=clean] .context-menu-item:focus-visible {
+    outline-width: 2px;
+    outline-offset: -2px;
+}
+
+/* Dropdowns share the context menu's look so every menu behaves the same. */
+[data-theme^=clean] .dropdown-menu {
+    --typo3-dropdown-bg: var(--clean-surface);
+    --typo3-dropdown-border-color: var(--clean-border);
+    --typo3-dropdown-border-radius: var(--clean-radius);
+    --typo3-dropdown-padding-x: .25rem;
+    --typo3-dropdown-padding-y: .25rem;
+    --typo3-dropdown-item-hover-bg: var(--clean-canvas);
+    --typo3-dropdown-item-hover-border-color: transparent;
+    --typo3-dropdown-item-hover-color: var(--typo3-text-color-base);
+    --typo3-dropdown-item-focus-bg: var(--clean-accent-tint);
+    --typo3-dropdown-item-focus-border-color: var(--clean-accent);
+    --typo3-dropdown-item-focus-color: var(--typo3-text-color-base);
+}
+
+[data-theme^=clean] .dropdown-item:focus-visible {
+    outline-width: 2px;
+    outline-offset: -2px;
+}
