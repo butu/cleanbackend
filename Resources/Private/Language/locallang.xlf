@@ -8,6 +8,12 @@
             <trans-unit id="theme.cleanFocus">
                 <source>Clean (focus)</source>
             </trans-unit>
+            <trans-unit id="config.primaryColor">
+                <source>Primary colour: header and sidebar. Use a dark colour, the text on it stays light.</source>
+            </trans-unit>
+            <trans-unit id="config.secondaryColor">
+                <source>Secondary colour: buttons, links, focus and selection. Hover and tint shades are derived automatically.</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

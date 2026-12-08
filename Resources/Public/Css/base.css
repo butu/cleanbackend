@@ -1,12 +1,19 @@
 [data-theme^=clean] {
-    --clean-chrome: #202226;
-    --clean-chrome-hover: #2b2e33;
-    --clean-chrome-active: #363a40;
+    /* The two brand colours. They are configurable per installation; every
+       shade below is derived from them, so a new pair needs no further tuning. */
+    --clean-primary: #202226;
+    --clean-secondary: #1f5dc1;
+
+    /* Primary is the frame (header and sidebar). Its text stays light, so the
+       primary colour has to be dark. */
+    --clean-chrome: var(--clean-primary);
+    --clean-chrome-hover: color-mix(in srgb, var(--clean-primary) 94%, #ffffff);
+    --clean-chrome-active: color-mix(in srgb, var(--clean-primary) 89%, #ffffff);
     --clean-chrome-text: #c9ccd1;
-    --clean-chrome-dark: #16171a;
-    --clean-chrome-dark-hover: #212328;
-    --clean-chrome-dark-active: #2c2f35;
-    --clean-accent: hsl(217 72% 44%);
+    --clean-chrome-dark: color-mix(in srgb, var(--clean-primary) 70%, #000000);
+    --clean-chrome-dark-hover: color-mix(in srgb, var(--clean-primary) 90%, #000000);
+    --clean-chrome-dark-active: var(--clean-chrome-hover);
+    --clean-accent: var(--clean-secondary);
     --clean-border: light-dark(#e6e9f0, #33373e);
     /* Checkboxes, switches and empty slots keep a 3:1 edge because their outline
        is the whole control. Buttons are identified by their label and use a fill. */
@@ -20,8 +27,8 @@
     --clean-shadow-card: 0 1px 2px light-dark(rgba(27, 36, 64, .06), rgba(0, 0, 0, .35)), 0 1px 3px light-dark(rgba(27, 36, 64, .04), rgba(0, 0, 0, .2));
     --clean-shadow-card-hover: 0 2px 4px light-dark(rgba(27, 36, 64, .06), rgba(0, 0, 0, .35)), 0 6px 16px light-dark(rgba(27, 36, 64, .08), rgba(0, 0, 0, .3));
     --clean-shadow-overlay: 0 0 0 1px light-dark(rgba(27, 36, 64, .05), rgba(255, 255, 255, .08)), 0 4px 12px light-dark(rgba(27, 36, 64, .1), rgba(0, 0, 0, .4)), 0 16px 40px light-dark(rgba(27, 36, 64, .12), rgba(0, 0, 0, .45));
-    --clean-accent-tint: light-dark(#e7effd, #1d2d4a);
-    --clean-accent-text: light-dark(#1a4fb3, #a9c6ff);
+    --clean-accent-tint: light-dark(color-mix(in srgb, var(--clean-accent) 11%, #ffffff), color-mix(in srgb, var(--clean-accent) 28%, #1b1d21));
+    --clean-accent-text: light-dark(color-mix(in srgb, var(--clean-accent) 88%, #000000), color-mix(in srgb, var(--clean-accent) 35%, #ffffff));
     --clean-ghost-hover: light-dark(#e9ecf2, var(--token-color-neutral-80));
     --clean-canvas: light-dark(#f6f7fa, #1b1d21);
     --clean-surface: light-dark(#ffffff, #24272c);
@@ -99,7 +106,7 @@
 [data-theme^=clean] .scaffold-header,
 [data-theme^=clean] .scaffold-sidebar {
     color-scheme: only dark;
-    --typo3-icons-accent: #8ab4ff;
+    --typo3-icons-accent: color-mix(in srgb, var(--clean-accent) 50%, #ffffff);
 }
 
 /* Module menu: flat rows with a soft pill on hover/active instead of bordered tiles. */

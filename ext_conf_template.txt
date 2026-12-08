@@ -1,0 +1,5 @@
+# cat=colors; type=color; label=LLL:EXT:clean_backend/Resources/Private/Language/locallang.xlf:config.primaryColor
+primaryColor = #202226
+
+# cat=colors; type=color; label=LLL:EXT:clean_backend/Resources/Private/Language/locallang.xlf:config.secondaryColor
+secondaryColor = #1f5dc1
