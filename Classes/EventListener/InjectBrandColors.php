@@ -48,10 +48,11 @@ final readonly class InjectBrandColors
         }
 
         // :root raises specificity above the theme's own token block, which
-        // loads as a file and would otherwise win by order.
+        // loads as a file and would otherwise win by order. The login page has
+        // no data-theme and is matched through its wrapper instead.
         $event->getAssetCollector()->addInlineStyleSheet(
             'clean-backend-brand-colors',
-            ':root[data-theme^=clean]{' . implode(';', $declarations) . '}',
+            ':root[data-theme^=clean],:root:has(.typo3-login){' . implode(';', $declarations) . '}',
             [],
             ['csp' => true]
         );

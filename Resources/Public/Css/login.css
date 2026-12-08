@@ -1,0 +1,63 @@
+/* Login: the same card, field and button language as the backend. The doubled
+   class outranks core's inline loginHighlightColor block, which loads later. */
+.typo3-login.typo3-login {
+    --typo3-login-bg: var(--clean-canvas);
+    --typo3-login-highlight: var(--clean-accent-text);
+    --typo3-login-width: 360px;
+    --typo3-login-padding-x: 2rem;
+    --typo3-login-copyright-color: var(--clean-muted);
+}
+
+.typo3-login .card-login {
+    --typo3-card-bg: var(--clean-surface);
+    border: 0;
+    border-radius: var(--clean-radius);
+    box-shadow: var(--clean-shadow-overlay);
+}
+
+.typo3-login .card-login .card-heading {
+    padding-top: 2rem;
+}
+
+.typo3-login .card-login .card-body {
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+}
+
+/* A hairline separates the footer; the 3px brand bar was the only heavy rule left. */
+.typo3-login .card-login .card-footer {
+    border-top: 1px solid var(--clean-border);
+    background-color: transparent;
+}
+
+.typo3-login .input-login {
+    --typo3-input-padding-y: .5625rem;
+    --typo3-input-border-radius: var(--clean-radius-sm);
+}
+
+/* The login button is the page's one primary action, so it uses the primary
+   button colours instead of the highlight colour. */
+.typo3-login .btn-login {
+    --typo3-btn-padding-y: .5625rem;
+    --typo3-btn-border-radius: var(--clean-radius-sm);
+    --typo3-btn-color: #ffffff;
+    --typo3-btn-bg: var(--typo3-state-primary-bg);
+    --typo3-btn-border-color: var(--typo3-state-primary-border-color);
+    --typo3-btn-hover-color: #ffffff;
+    --typo3-btn-hover-bg: var(--typo3-state-primary-hover-bg);
+    --typo3-btn-hover-border-color: var(--typo3-state-primary-hover-border-color);
+    --typo3-btn-focus-color: #ffffff;
+    --typo3-btn-focus-bg: var(--typo3-state-primary-focus-bg);
+    --typo3-btn-focus-border-color: var(--typo3-state-primary-focus-border-color);
+    font-weight: 600;
+}
+
+.typo3-login .card-login a,
+.typo3-login .typo3-login-copyright-link {
+    color: var(--clean-accent-text);
+}
+
+.typo3-login :focus-visible {
+    outline: 2px solid var(--clean-focus);
+    outline-offset: 2px;
+}

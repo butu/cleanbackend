@@ -1,4 +1,7 @@
-[data-theme^=clean] {
+/* The login page renders before any user setting exists, so it carries no
+   data-theme; it gets the same tokens through its login wrapper. */
+[data-theme^=clean],
+:root:has(.typo3-login) {
     /* The two brand colours. They are configurable per installation; every
        shade below is derived from them, so a new pair needs no further tuning. */
     --clean-primary: #202226;
