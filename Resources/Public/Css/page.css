@@ -1,0 +1,240 @@
+/* Page module: every content element is one row of equal height, so a column
+   scans like a list. Elements that hold nested elements (containers) keep the
+   stacked card, their body is a grid of its own. */
+[data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) {
+    container-type: inline-size;
+    display: grid;
+    /* Type label and meta share the small top line: the label column is only
+       as wide as the label, meta takes the rest. Title and excerpt span both. */
+    grid-template-columns: [thumb] 6rem [label] auto [meta] minmax(0, 1fr) [actions] auto;
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    min-height: 5.75rem;
+    padding: .875rem .75rem .875rem 1rem;
+}
+
+[data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) > * {
+    grid-column: label / actions;
+}
+
+/* The header stays one box spanning the whole row, so it remains the drag
+   handle; subgrid lets its parts sit in the row's columns. */
+[data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) > .t3-page-ce-header {
+    grid-column: 1 / -1;
+    grid-row: 1 / 4;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    min-height: 0;
+    padding: 0;
+    /* Core's header gap would offset the subgrid tracks against the body cells. */
+    gap: 0;
+    border-bottom: 0;
+}
+
+/* With a thumbnail the small type icon only repeats information; the context
+   menu stays reachable through the actions. */
+[data-theme^=clean] .t3-page-ce-element:has(.clean-preview__row) .t3-page-ce-header-left {
+    display: none;
+}
+
+/* The type is context, not content: small and muted above the title. */
+[data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) .t3-page-ce-header-title {
+    grid-column: label;
+    grid-row: 1;
+    align-self: center;
+    min-width: 0;
+    margin: 0;
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    color: var(--clean-muted);
+}
+
+[data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) .t3-page-ce-header-right {
+    grid-column: actions;
+    grid-row: 1 / 4;
+    align-self: center;
+    margin-inline-start: 1rem;
+}
+
+/* Bodies without the row vocabulary (core types, other projects) get two lines
+   at most, so every row keeps the same rhythm. */
+[data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) > .t3-page-ce-body {
+    grid-column: label / actions;
+    grid-row: 2 / 4;
+    max-height: 2.5rem;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    line-height: 1.25rem;
+}
+
+[data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) > .t3-page-ce-body :is(p, h1, h2, h3, h4, h5, h6, ul, ol) {
+    margin: 0;
+}
+
+/* Without a thumbnail the type icon fills the thumb slot as a neutral tile. */
+[data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce, .clean-preview__row)) .t3-page-ce-header-left {
+    grid-column: thumb;
+    grid-row: 1 / 4;
+    align-self: center;
+}
+
+[data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce, .clean-preview__row)) .t3-page-ce-header-left > .btn-link,
+[data-theme^=clean] .clean-preview__thumb--icon {
+    width: 5rem;
+    height: 3.5rem;
+    margin: 0;
+    border: 1px solid var(--clean-border);
+    border-radius: var(--clean-radius-sm);
+    background: var(--clean-canvas);
+}
+
+[data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) > .t3-page-ce-footer {
+    grid-row: 4;
+    margin-top: .25rem;
+    padding: 0;
+    background: none;
+    color: var(--clean-muted);
+}
+
+/* Row vocabulary: the preview wrappers dissolve so thumb, text and meta become
+   cells of the element's own grid. They ignore the pointer so a drag can start
+   anywhere on the row. */
+[data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) > .t3-page-ce-body:has(.clean-preview__row),
+[data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) > .t3-page-ce-body:has(.clean-preview__row) :is(.element-preview, .element-preview-content, .clean-preview__row) {
+    display: contents;
+}
+
+[data-theme^=clean] .clean-preview__row > * {
+    pointer-events: none;
+}
+
+[data-theme^=clean] .clean-preview__thumb {
+    grid-column: thumb;
+    grid-row: 1 / 4;
+    align-self: center;
+    justify-self: start;
+    display: block;
+    width: 5rem;
+    height: 3.5rem;
+    border-radius: var(--clean-radius-sm);
+    object-fit: cover;
+}
+
+[data-theme^=clean] .clean-preview__thumb--icon {
+    display: grid;
+    place-items: center;
+    color: var(--clean-muted);
+}
+
+[data-theme^=clean] .clean-preview__row > .clean-preview__body {
+    grid-column: label / actions;
+    grid-row: 2 / 4;
+    min-width: 0;
+}
+
+[data-theme^=clean] .clean-preview__row .clean-preview__title,
+[data-theme^=clean] .clean-preview__row .clean-preview__excerpt {
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+[data-theme^=clean] .clean-preview__row .clean-preview__title {
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.375rem;
+    color: var(--typo3-text-color-base);
+}
+
+[data-theme^=clean] .clean-preview__row .clean-preview__excerpt {
+    font-size: .8125rem;
+    line-height: 1.25rem;
+    color: var(--clean-muted);
+}
+
+/* Meta continues the type line as plain text, so settings never compete with
+   the title for width. */
+[data-theme^=clean] .clean-preview__row .clean-preview__meta {
+    grid-column: meta;
+    grid-row: 1;
+    align-self: center;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: .75rem;
+    line-height: 1.25rem;
+    color: var(--clean-muted);
+}
+
+[data-theme^=clean] .clean-preview__row .clean-preview__meta > li {
+    display: inline;
+}
+
+[data-theme^=clean] .clean-preview__row .clean-preview__meta > li::before {
+    content: "\00b7";
+    margin-inline: .375rem;
+}
+
+/* Phones and comparison columns: a smaller thumb leaves the text its width;
+   actions move to their own line under the text. */
+@container (max-width: 26rem) {
+    [data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) {
+        grid-template-columns: [thumb] 4.25rem [label] auto [meta] minmax(0, 1fr) [actions] auto;
+        grid-template-rows: auto auto auto auto;
+    }
+
+    [data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) > .t3-page-ce-header {
+        grid-row: 1 / 5;
+    }
+
+    [data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) .t3-page-ce-header-right {
+        grid-column: label / -1;
+        grid-row: 4;
+        justify-self: start;
+        margin: .5rem 0 0;
+    }
+
+    [data-theme^=clean] .clean-preview__thumb,
+    [data-theme^=clean] .clean-preview__thumb--icon,
+    [data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce, .clean-preview__row)) .t3-page-ce-header-left > .btn-link {
+        width: 3.5rem;
+        height: 2.5rem;
+        grid-row: 1 / 4;
+        align-self: start;
+    }
+
+    [data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) > .t3-page-ce-body,
+    [data-theme^=clean] .clean-preview__row > .clean-preview__body {
+        grid-column-end: -1;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    /* The header box starts after the row padding; the grip belongs in the gutter. */
+    [data-theme^=clean] .t3-page-ce-element:not(:has(.t3-page-ce)) > .t3-page-ce-header[draggable=true]::before {
+        inset-inline-start: -.75rem;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    /* A full-width accent line on every card hover pulled the eye away from the
+       content; it now only marks the insert position the "+" itself targets. */
+    [data-theme^=clean] .t3-page-ce:hover:not(:has(.t3-page-ce:hover)) > .t3-page-ce-actions::before,
+    [data-theme^=clean] .t3-page-ce:focus-within:not(:has(.t3-page-ce:focus-within)) > .t3-page-ce-actions::before {
+        opacity: 0;
+    }
+
+    [data-theme^=clean] .t3-page-ce > .t3-page-ce-element ~ .t3-page-ce-actions:has(> .btn:hover, > .btn:focus-visible)::before {
+        opacity: 1;
+    }
+}
+

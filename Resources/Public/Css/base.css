@@ -17,6 +17,8 @@
     /* Fields keep a real edge: 3:1 against the surface is what makes an empty
        input findable. Buttons are identified by their label and use a fill. */
     --clean-field-border: light-dark(#8f95a2, #737a86);
+    /* Text fields: as quiet as the rich text frame; label and fill mark them. */
+    --clean-input-border: light-dark(#d3d7df, #40454d);
     --clean-fill: light-dark(#eef0f4, #2f3339);
     --clean-fill-hover: light-dark(#e2e5ec, #3a3f46);
     /* Elevation replaces outlines: cards rest on a faint lift, overlays float.
@@ -239,6 +241,12 @@
     line-height: 1.5;
 }
 
+/* The tinted fill and the state icon already set a message apart; the extra
+   outline only adds another box. */
+[data-theme^=clean] .alert {
+    --typo3-alert-border-color: transparent;
+}
+
 /* Submenu entries are already indented; the extra guide line is noise. */
 [data-theme^=clean] .modulemenu-group-container .modulemenu-group-container::before {
     display: none;
@@ -273,9 +281,9 @@
    its edge instead of a fill that would cut the outline open. */
 [data-theme^=clean] .input-group > .btn-default {
     --typo3-btn-bg: var(--clean-surface);
-    --typo3-btn-border-color: var(--clean-field-border);
+    --typo3-btn-border-color: var(--clean-input-border);
     --typo3-btn-hover-bg: var(--clean-fill);
-    --typo3-btn-hover-border-color: var(--clean-field-border);
+    --typo3-btn-hover-border-color: var(--clean-input-border);
 }
 
 /* Our scoped resting colours outrank core's plain .btn:hover swap, so the
@@ -1038,4 +1046,10 @@
 
 [data-theme=clean-focus] .topbar-site-version {
     display: none;
+}
+
+/* Topbar buttons sit on the dark chrome; a hover fill is enough, an extra
+   outline makes them look like boxed inputs. Keyboard focus keeps its ring. */
+[data-theme^=clean] .toolbar-item-link {
+    --toolbar-item-link-hover-border-color: transparent;
 }

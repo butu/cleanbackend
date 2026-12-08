@@ -214,3 +214,13 @@
     padding: 0;
     border-radius: var(--clean-radius-sm);
 }
+
+/* The toggle only folds a wrapped second row of page types, a hidden state
+   editors don't understand; the row simply wraps instead. */
+[data-theme^=clean] .tree-toolbar__submenu-toggle {
+    display: none;
+}
+
+[data-theme^=clean] .tree-toolbar__submenu-items {
+    max-height: none;
+}

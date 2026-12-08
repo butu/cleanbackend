@@ -127,3 +127,27 @@
 [data-theme^=clean] .recordlist .col-checkbox .form-check-input {
     font-size: 1.125rem;
 }
+
+/* The record type is already named by the type select in the form; a second
+   label under the title only repeats it. */
+[data-theme^=clean] .recordidentity-type {
+    display: none;
+}
+
+/* Text fields match the calm rich text frame; their label and fill already
+   mark them as fields. Checkboxes and switches keep the stronger edge because
+   their outline is the whole control. */
+[data-theme^=clean] {
+    --typo3-input-border-color: var(--clean-input-border);
+}
+
+[data-theme^=clean] .form-check-input {
+    --typo3-input-border-color: var(--clean-field-border);
+}
+
+/* Core switches are 26x13px, too small to hit and to read as on/off. */
+[data-theme^=clean] .form-switch {
+    --typo3-form-check-width: 2.5rem;
+    --typo3-form-check-height: 1.375rem;
+    --typo3-form-check-border-radius: .6875rem;
+}
