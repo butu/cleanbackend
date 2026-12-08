@@ -32,13 +32,6 @@
     color: var(--clean-muted);
 }
 
-[data-theme^=clean] .recordlist-heading-actions .btn {
-    --typo3-btn-bg: var(--clean-surface);
-    --typo3-btn-border-color: var(--clean-btn-border);
-    --typo3-btn-hover-bg: var(--clean-canvas);
-    --typo3-btn-hover-border-color: var(--clean-btn-border);
-}
-
 /* Table head: smaller, muted labels so the record titles carry the weight. */
 [data-theme^=clean] .recordlist .table > thead > tr > th {
     font-size: var(--typo3-font-size-small);
@@ -70,12 +63,12 @@
     box-shadow: inset 3px 0 0 var(--typo3-state-warning-bg);
 }
 
-/* The matching page notice is information, not an error: a quiet bordered
-   note keeps it readable without dominating the module. */
+/* The matching page notice is information, not an error: a quiet tinted note
+   with a warning edge keeps it readable without dominating the module. */
 [data-theme^=clean] .module[data-module-name=records] .typo3-messages .alert-warning {
-    --typo3-alert-bg: var(--clean-surface);
+    --typo3-alert-bg: var(--clean-canvas);
     --typo3-alert-color: var(--typo3-text-color-base);
-    --typo3-alert-border-color: var(--clean-border);
+    --typo3-alert-border-color: transparent;
     --typo3-alert-padding-y: .75rem;
     border-inline-start: 3px solid var(--typo3-state-warning-bg);
 }
@@ -132,19 +125,12 @@
     max-width: 40rem;
 }
 
-[data-theme^=clean] .recordsearchbox-container .btn {
-    --typo3-btn-bg: var(--clean-surface);
-    --typo3-btn-border-color: var(--clean-btn-border);
-    --typo3-btn-hover-bg: var(--clean-canvas);
-    --typo3-btn-hover-border-color: var(--clean-btn-border);
-}
-
 /* Pagination row inside the table */
 [data-theme^=clean] .recordlist .pagination {
-    --typo3-pagination-bg: var(--clean-surface);
-    --typo3-pagination-border-color: var(--clean-border);
-    --typo3-pagination-hover-bg: var(--clean-canvas);
-    --typo3-pagination-hover-border-color: var(--clean-btn-border);
+    --typo3-pagination-bg: var(--clean-fill);
+    --typo3-pagination-border-color: transparent;
+    --typo3-pagination-hover-bg: var(--clean-fill-hover);
+    --typo3-pagination-hover-border-color: transparent;
     --typo3-pagination-border-radius: var(--clean-radius-sm);
     --typo3-pagination-focus-border-color: light-dark(var(--token-color-primary-70), var(--token-color-primary-30));
     align-items: center;
@@ -164,7 +150,6 @@
     --typo3-btn-bg: transparent;
     --typo3-btn-border-color: transparent;
     --typo3-btn-color: var(--clean-muted);
-    --typo3-btn-hover-border-color: var(--clean-btn-border);
 }
 
 @media (hover: hover) and (pointer: fine) {

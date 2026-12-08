@@ -14,10 +14,16 @@
     --clean-chrome-dark-active: #2c2f35;
     --clean-accent: hsl(217 72% 44%);
     --clean-border: light-dark(#e6e9f0, #33373e);
-    /* One edge for every control so fields and buttons read as one family;
-       3:1 against the surface keeps field boundaries findable. */
+    /* Fields keep a real edge: 3:1 against the surface is what makes an empty
+       input findable. Buttons are identified by their label and use a fill. */
     --clean-field-border: light-dark(#8f95a2, #737a86);
-    --clean-btn-border: var(--clean-field-border);
+    --clean-fill: light-dark(#eef0f4, #2f3339);
+    --clean-fill-hover: light-dark(#e2e5ec, #3a3f46);
+    /* Elevation replaces outlines: cards rest on a faint lift, overlays float.
+       In dark mode a shadow barely shows, so a faint light ring carries the edge. */
+    --clean-shadow-card: 0 1px 2px light-dark(rgba(27, 36, 64, .06), rgba(0, 0, 0, .35)), 0 1px 3px light-dark(rgba(27, 36, 64, .04), rgba(0, 0, 0, .2));
+    --clean-shadow-card-hover: 0 2px 4px light-dark(rgba(27, 36, 64, .06), rgba(0, 0, 0, .35)), 0 6px 16px light-dark(rgba(27, 36, 64, .08), rgba(0, 0, 0, .3));
+    --clean-shadow-overlay: 0 0 0 1px light-dark(rgba(27, 36, 64, .05), rgba(255, 255, 255, .08)), 0 4px 12px light-dark(rgba(27, 36, 64, .1), rgba(0, 0, 0, .4)), 0 16px 40px light-dark(rgba(27, 36, 64, .12), rgba(0, 0, 0, .45));
     --clean-accent-tint: light-dark(#e7effd, #1d2d4a);
     --clean-accent-text: light-dark(#1a4fb3, #a9c6ff);
     --clean-ghost-hover: light-dark(#e9ecf2, var(--token-color-neutral-80));
@@ -188,21 +194,11 @@
 [data-theme^=clean] .recordlist-heading {
 }
 
-/* Docheader: one quiet bar; action buttons are ghost buttons until hovered. */
-[data-theme^=clean] .module-docheader-navigation {
-    border-bottom: 0;
-}
-
+/* Docheader: no rule at rest; core's scroll-driven shadow separates it once
+   content scrolls underneath. */
+[data-theme^=clean] .module-docheader-navigation,
 [data-theme^=clean] .module-docheader-buttons {
-    border-bottom: 1px solid var(--clean-border);
-}
-
-[data-theme^=clean] .module-docheader-buttons .btn-default,
-[data-theme^=clean] .module-docheader-navigation .btn-default {
-    --typo3-btn-bg: var(--clean-surface);
-    --typo3-btn-border-color: var(--clean-btn-border);
-    --typo3-btn-hover-bg: var(--clean-canvas);
-    --typo3-btn-hover-border-color: var(--clean-btn-border);
+    border-bottom: 0;
 }
 
 [data-theme^=clean] .module-body h1,
@@ -218,7 +214,7 @@
     max-width: 100%;
     vertical-align: top;
     --button-hover-bg: var(--clean-ghost-hover);
-    --button-hover-border-color: var(--clean-btn-border);
+    --button-hover-border-color: transparent;
     --button-focus-bg: var(--clean-ghost-hover);
     --button-focus-border-color: var(--clean-accent);
 }
@@ -255,7 +251,8 @@
     margin-top: 0;
 }
 
-/* Buttons: flat, light border, primary in the accent colour. */
+/* Buttons: flat fills, primary in the accent colour. The border stays as a
+   transparent 1px so heights match the bordered form fields. */
 [data-theme^=clean] .btn {
     --typo3-btn-border-radius: var(--clean-radius-sm);
     font-weight: 500;
@@ -263,8 +260,22 @@
 }
 
 [data-theme^=clean] .btn-default {
+    --typo3-btn-bg: var(--clean-fill);
+    --typo3-btn-border-color: transparent;
+    --typo3-btn-hover-bg: var(--clean-fill-hover);
+    --typo3-btn-hover-border-color: transparent;
+    --typo3-btn-focus-bg: var(--clean-fill-hover);
+    --typo3-btn-disabled-bg: var(--clean-fill);
+    --typo3-btn-disabled-border-color: transparent;
+}
+
+/* Buttons attached to a field are part of the field's boundary, so they keep
+   its edge instead of a fill that would cut the outline open. */
+[data-theme^=clean] .input-group > .btn-default {
     --typo3-btn-bg: var(--clean-surface);
-    --typo3-btn-border-color: var(--clean-btn-border);
+    --typo3-btn-border-color: var(--clean-field-border);
+    --typo3-btn-hover-bg: var(--clean-fill);
+    --typo3-btn-hover-border-color: var(--clean-field-border);
 }
 
 /* Our scoped resting colours outrank core's plain .btn:hover swap, so the
@@ -306,8 +317,8 @@
     width: fit-content;
     max-width: 100%;
     padding: 3px;
-    background: var(--clean-canvas);
-    border: 1px solid var(--clean-border);
+    background: var(--clean-fill);
+    border: 0;
     border-radius: var(--clean-radius);
 }
 
@@ -321,8 +332,7 @@
 }
 
 [data-theme^=clean] .nav-tabs .nav-item:not(.has-validation-error) > .nav-link.active {
-    border-color: var(--clean-border);
-    box-shadow: 0 1px 2px light-dark(rgba(27, 36, 64, .08), rgba(0, 0, 0, .4));
+    box-shadow: var(--clean-shadow-card);
     font-weight: 600;
 }
 
@@ -337,7 +347,7 @@
 [data-theme^=clean] .t3-grid-container,
 [data-theme^=clean] .t3js-page-columns {
     --pagemodule-element-bg: var(--clean-surface);
-    --pagemodule-element-border-color: var(--clean-border);
+    --pagemodule-element-border-color: transparent;
     --pagemodule-element-border-radius: var(--clean-radius);
 }
 
@@ -346,13 +356,12 @@
 }
 
 [data-theme^=clean] .t3-page-ce-element {
-    box-shadow: none;
-    transition: border-color .15s ease, box-shadow .15s ease;
+    box-shadow: var(--clean-shadow-card);
+    transition: box-shadow .15s ease;
 }
 
 [data-theme^=clean] .t3-page-ce-element:hover {
-    border-color: light-dark(#c8cfdd, #3d4147);
-    box-shadow: 0 2px 8px light-dark(rgba(27, 36, 64, .06), rgba(0, 0, 0, .3));
+    box-shadow: var(--clean-shadow-card-hover);
 }
 
 /* Each column is a tinted tray: page, area and element read as three levels.
@@ -361,7 +370,7 @@
     --pagemodule-grid-cell-bg: var(--clean-canvas);
     --pagemodule-grid-cell-border-radius: .75rem;
     padding: .75rem;
-    border: 1px solid var(--clean-border);
+    border: 0;
 }
 
 [data-theme^=clean] .t3-page-column {
@@ -431,13 +440,13 @@
     height: auto;
 }
 
+/* On the canvas tray a neutral fill would vanish, so the button is a white card. */
 [data-theme^=clean] .t3-page-column:has(> .t3-page-ce-wrapper) > .t3-page-column-header + .t3-page-ce .btn-default {
     --typo3-btn-bg: var(--clean-surface);
-    --typo3-btn-border-color: var(--clean-btn-border);
     --typo3-btn-color: var(--typo3-text-color-base);
     --typo3-btn-hover-bg: var(--clean-surface);
-    --typo3-btn-hover-border-color: var(--clean-insert-color);
     --typo3-btn-hover-color: var(--clean-insert-color);
+    box-shadow: var(--clean-shadow-card);
 }
 
 /* While dragging, core swaps the button for a drop zone that needs the full width. */
@@ -453,11 +462,15 @@
     margin: 0;
 }
 
+/* The dashed outline is the one remaining "empty slot" signal in the module. */
 [data-theme^=clean] .t3-page-column:has(> .t3-page-ce-wrapper):not(:has(.t3-page-ce-element)) > .t3-page-column-header + .t3-page-ce .btn {
     width: 100%;
     padding-block: .75rem;
     border-style: dashed;
+    box-shadow: none;
     --typo3-btn-bg: transparent;
+    --typo3-btn-border-color: var(--clean-field-border);
+    --typo3-btn-hover-border-color: var(--clean-insert-color);
     --typo3-btn-color: var(--clean-muted);
 }
 
@@ -517,11 +530,12 @@
     padding: 0;
     font-size: 0;
     border-radius: 50%;
+    box-shadow: var(--clean-shadow-card-hover);
     --typo3-btn-bg: var(--clean-surface);
-    --typo3-btn-border-color: var(--clean-insert-color);
+    --typo3-btn-border-color: transparent;
     --typo3-btn-color: var(--clean-insert-color);
     --typo3-btn-hover-bg: var(--clean-insert-color);
-    --typo3-btn-hover-border-color: var(--clean-insert-color);
+    --typo3-btn-hover-border-color: transparent;
     --typo3-btn-hover-color: var(--clean-surface);
 }
 
@@ -558,17 +572,15 @@
 
 [data-theme^=clean] .recordlist {
     --typo3-recordlist-bg: var(--clean-surface);
-    --typo3-recordlist-border-color: var(--clean-border);
+    --typo3-recordlist-border-color: transparent;
     --typo3-recordlist-header-bg: var(--clean-surface);
 }
 
-/* Row actions: borderless icons, faded until the row is hovered or focused. */
+/* Row actions: ghost icons, faded until the row is hovered or focused. */
 [data-theme^=clean] .col-control .btn-group > .btn,
 [data-theme^=clean] .col-control .btn-group > .dropdown > .btn {
-    --typo3-btn-bg: var(--clean-surface);
-    --typo3-btn-border-color: var(--clean-btn-border);
-    --typo3-btn-hover-bg: var(--clean-canvas);
-    --typo3-btn-hover-border-color: var(--clean-btn-border);
+    --typo3-btn-bg: transparent;
+    --typo3-btn-hover-bg: var(--clean-ghost-hover);
 }
 
 [data-theme^=clean] .col-control .btn.disabled {
@@ -602,16 +614,21 @@
 [data-theme^=clean] .recordlist,
 [data-theme^=clean] .panel,
 [data-theme^=clean] .card {
-    border-color: var(--clean-border);
+    border-color: transparent;
     box-shadow: none;
 }
 
-/* Panels sit on the sheet as white cards; a grey header bar would be a fourth
-   surface level next to canvas, surface and chrome. */
+/* Panels and cards lie on the white sheet as canvas-tinted areas; the fill
+   separates them, a grey header bar would only add another level. */
 [data-theme^=clean] .panel {
-    --typo3-panel-bg: var(--clean-surface);
-    --typo3-panel-border-color: var(--clean-border);
+    --typo3-panel-bg: var(--clean-canvas);
+    --typo3-panel-border-color: transparent;
     --typo3-panel-header-bg: transparent;
+}
+
+[data-theme^=clean] .card {
+    --typo3-card-bg: var(--clean-canvas);
+    --typo3-card-border-color: transparent;
 }
 
 /* Form fields: clear focus ring in the accent colour. */
@@ -628,12 +645,12 @@
 }
 
 [data-theme^=clean] .widget {
-    --widget-bg: var(--clean-surface);
-    --widget-border-color: var(--clean-border);
+    --widget-bg: var(--clean-canvas);
+    --widget-border-color: transparent;
 }
 
 [data-theme^=clean] .widget-header {
-    border-bottom-color: var(--clean-border);
+    border-bottom-color: transparent;
 }
 
 /* Page module grid: core lets the fixed table grow wider than its container. */
@@ -648,12 +665,13 @@
     --pagemodule-grid-cell-bg: transparent;
 }
 
-/* Content element card: header row with a hairline, body below. */
+/* Content element card: header row, body below; the bold title and spacing
+   divide them, so no hairline. */
 [data-theme^=clean] .t3-page-ce-header {
     align-items: center;
     min-height: 3rem;
-    padding: .5rem .75rem .5rem 1rem;
-    border-bottom: 1px solid var(--clean-border);
+    padding: .5rem .75rem .25rem 1rem;
+    border-bottom: 0;
 }
 
 [data-theme^=clean] .t3-page-ce-header-title {
@@ -683,17 +701,19 @@
 }
 
 /* Hidden elements: the icon overlay names the state, a hatched edge makes it
-   visible at a glance; the header stays fully readable. */
+   visible at a glance. Without the white surface and lift the card sinks into
+   the tray, so "not on the page" reads before the text does. */
 [data-theme^=clean] .t3-page-ce-hidden .t3-page-ce-element {
     --clean-hidden-edge: var(--clean-field-border);
     opacity: 1;
-    border-style: dashed;
-    border-color: var(--clean-hidden-edge);
-    background-color: var(--clean-surface);
+    border-color: transparent;
+    box-shadow: none;
+    background-color: transparent;
     background-image: repeating-linear-gradient(-45deg, var(--clean-hidden-edge) 0 2px, transparent 2px 6px);
-    background-size: 5px 100%;
+    background-size: 6px 100%;
     background-repeat: no-repeat;
 }
+
 
 [data-theme^=clean] .t3-page-ce-hidden .t3-page-ce-body {
     color: var(--clean-muted);
@@ -703,11 +723,11 @@
     opacity: .5;
 }
 
-/* Core pulls the body up under a borderless header; with our hairline that
-   would glue the preview text to the divider. */
+/* Core pulls the body up under the header, which would let the preview touch
+   the header buttons. */
 [data-theme^=clean] .t3-page-ce-body {
     margin-top: 0;
-    padding: 1rem;
+    padding: .25rem 1rem 1rem;
 }
 
 /* The column or language header already names the language. */
@@ -715,10 +735,12 @@
     display: none;
 }
 
-[data-theme^=clean] .t3-page-ce-header-right .btn-group > .btn {
-    --typo3-btn-bg: var(--clean-surface);
-    --typo3-btn-border-color: var(--clean-btn-border);
-    --typo3-btn-hover-bg: var(--clean-canvas);
+/* Card actions are ghost icons; a fill per button would crowd the card header. */
+[data-theme^=clean] .t3-page-ce-header-right .btn-group > .btn,
+[data-theme^=clean] .t3-page-ce-header-right .btn-group > .dropdown > .btn {
+    --typo3-btn-bg: transparent;
+    --typo3-btn-hover-bg: var(--clean-fill-hover);
+    --typo3-btn-focus-bg: var(--clean-fill-hover);
 }
 
 /* Actions stay findable at rest and come to full strength on hover or focus. */
@@ -741,7 +763,6 @@
     }
 
     [data-theme^=clean] .t3-page-ce-element ~ .t3-page-ce-actions > .btn {
-        --typo3-btn-border-color: var(--clean-btn-border);
         --typo3-btn-color: var(--clean-muted);
     }
 
@@ -753,7 +774,6 @@
 
     [data-theme^=clean] .t3-page-ce:hover:not(:has(.t3-page-ce:hover)) > .t3-page-ce-actions > .btn,
     [data-theme^=clean] .t3-page-ce:focus-within:not(:has(.t3-page-ce:focus-within)) > .t3-page-ce-actions > .btn {
-        --typo3-btn-border-color: var(--clean-insert-color);
         --typo3-btn-color: var(--clean-insert-color);
     }
 
@@ -780,8 +800,8 @@
 /* Language comparison: each language gets a header card like a tab head. */
 [data-theme^=clean] .t3-page-column-lang-name {
     padding: 1rem 1.25rem !important;
-    background: var(--clean-surface);
-    border: 1px solid var(--clean-border);
+    background: var(--clean-canvas);
+    border: 0;
     border-radius: var(--clean-radius);
     vertical-align: top;
 }
@@ -795,8 +815,7 @@
 }
 
 [data-theme^=clean] .t3-page-column-lang-name .mt-2 .btn-default {
-    --typo3-btn-bg: var(--clean-canvas);
-    --typo3-btn-border-color: var(--clean-btn-border);
+    --typo3-btn-bg: var(--clean-surface);
 }
 
 /*
@@ -901,7 +920,29 @@
     }
 
     [data-theme^=clean] .t3-page-ce-hidden .t3-page-ce-element {
-        border-color: GrayText;
+        border: 1px dashed GrayText;
+    }
+
+    /* Fills and shadows vanish here, so borderless controls and surfaces get
+       a system-colour edge back. */
+    [data-theme^=clean] .btn,
+    [data-theme^=clean] .nav-tabs .nav-link.active {
+        border-color: ButtonText;
+    }
+
+    [data-theme^=clean] .t3-page-ce-element,
+    [data-theme^=clean] .recordlist,
+    [data-theme^=clean] .panel,
+    [data-theme^=clean] .card,
+    [data-theme^=clean] .widget,
+    [data-theme^=clean] .resource-tile,
+    [data-theme^=clean] .modal-content,
+    [data-theme^=clean] .dropdown-menu,
+    [data-theme^=clean] .contextual-record-edit,
+    [data-theme^=clean] .t3-page-column-lang-name,
+    [data-theme^=clean] .form-text .badge,
+    .clean-preview__chips > li {
+        border: 1px solid CanvasText;
     }
 }
 
@@ -984,7 +1025,7 @@
 
 .clean-preview__chips > li {
     padding: .125rem .5rem;
-    border: 1px solid var(--clean-border, #e6e9f0);
+    background: var(--clean-fill);
     border-radius: 999px;
     font-size: .75rem;
 }

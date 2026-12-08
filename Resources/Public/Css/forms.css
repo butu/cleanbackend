@@ -50,14 +50,21 @@
     max-width: none !important;
 }
 
-/* Inline records (IRRE): separate white cards like content elements in the
-   page module instead of a grey slab of joined rows. */
+/* Inline records (IRRE): separate canvas-tinted blocks inside the white form
+   instead of a slab of joined rows; the fill sets them apart. */
 [data-theme^=clean] .form-irre-object.panel {
-    --typo3-panel-bg: var(--clean-surface);
-    --typo3-panel-border-color: var(--clean-border);
-    --typo3-panel-header-bg: var(--clean-surface);
+    --typo3-panel-bg: var(--clean-canvas);
+    --typo3-panel-border-color: transparent;
+    --typo3-panel-header-bg: var(--clean-canvas);
     --typo3-panel-border-radius-top: var(--clean-radius);
     --typo3-panel-border-radius-bottom: var(--clean-radius);
+}
+
+/* A nested record (e.g. a file inside a tile) sits on the canvas block, so it
+   flips back to the white surface to stay distinct. */
+[data-theme^=clean] .form-irre-object .form-irre-object.panel {
+    --typo3-panel-bg: var(--clean-surface);
+    --typo3-panel-header-bg: var(--clean-surface);
 }
 
 [data-theme^=clean] .panel-group > .form-irre-object.panel + .form-irre-object.panel {
@@ -68,8 +75,11 @@
     padding-block: .5rem;
 }
 
+/* Icon-only actions are ghosts; a fill per button would turn the row into a toolbar. */
 [data-theme^=clean] .form-irre-object .panel-actions .btn {
-    --typo3-btn-bg: var(--clean-surface);
+    --typo3-btn-bg: transparent;
+    --typo3-btn-hover-bg: var(--clean-fill-hover);
+    --typo3-btn-focus-bg: var(--clean-fill-hover);
 }
 
 /* Disabled move buttons render as empty boxes and break the button rhythm. */
@@ -99,11 +109,11 @@
 }
 
 /* Allowed file extensions are a hint, not content: dark filled pills were the
-   loudest element of the field, so they become muted outline chips. */
+   loudest element of the field, so they become light muted chips. */
 [data-theme^=clean] .form-text .badge {
-    --typo3-badge-bg: transparent;
+    --typo3-badge-bg: var(--clean-fill);
     --typo3-badge-color: var(--clean-muted);
-    --typo3-badge-border-color: var(--clean-border);
+    --typo3-badge-border-color: transparent;
     font-weight: 500;
 }
 
