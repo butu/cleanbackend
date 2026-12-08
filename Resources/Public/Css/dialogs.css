@@ -57,6 +57,11 @@
     padding: .25rem;
 }
 
+/* Labels wrapping to two lines make items uneven; the menu grows instead. */
+[data-theme^=clean] .context-menu-item-label {
+    white-space: nowrap;
+}
+
 /* Group dividers stay: they split safe from destructive actions. */
 [data-theme^=clean] .context-menu-divider {
     --typo3-component-border-color: var(--clean-border);

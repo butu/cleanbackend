@@ -51,10 +51,12 @@
 }
 
 /* Inline records (IRRE): separate canvas-tinted blocks inside the white form
-   instead of a slab of joined rows; the fill sets them apart. */
+   instead of a slab of joined rows. The tint alone is too faint on white, so
+   they take the same light outline as the inputs around them. */
 [data-theme^=clean] .form-irre-object.panel {
     --typo3-panel-bg: var(--clean-canvas);
-    --typo3-panel-border-color: transparent;
+    --typo3-panel-border-color: var(--clean-input-border);
+    border-color: var(--typo3-panel-border-color);
     --typo3-panel-header-bg: var(--clean-canvas);
     --typo3-panel-border-radius-top: var(--clean-radius);
     --typo3-panel-border-radius-bottom: var(--clean-radius);

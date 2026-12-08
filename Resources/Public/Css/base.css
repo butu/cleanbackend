@@ -659,9 +659,16 @@
     --dashboard-header-border-color: var(--clean-border);
 }
 
+/* Same depth model as the page module: widgets are white cards on a tinted
+   tray. A light tint on a white sheet was too faint to tell widgets apart. */
+[data-theme^=clean] .module-body:has(> .module-body-container > typo3-dashboard) {
+    background-color: var(--clean-canvas);
+}
+
 [data-theme^=clean] .widget {
-    --widget-bg: var(--clean-canvas);
+    --widget-bg: var(--clean-surface);
     --widget-border-color: transparent;
+    --widget-box-shadow: var(--clean-shadow-card);
 }
 
 [data-theme^=clean] .widget-header {
@@ -927,6 +934,43 @@
     }
 }
 
+/* Motion only where something appears: it shows where new content came from.
+   Core already animates modals, collapses and dismissing notifications. */
+[data-theme^=clean] .dropdown-menu:popover-open {
+    transition: opacity .12s ease-out, translate .12s ease-out;
+}
+
+@starting-style {
+    [data-theme^=clean] .dropdown-menu:popover-open {
+        opacity: 0;
+        translate: 0 -.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-theme^=clean] #alert-container typo3-notification-message {
+        animation: clean-slide-in .2s ease-out;
+    }
+
+    /* A switched tab replaces content in place; a short fade makes the change visible. */
+    [data-theme^=clean] .tab-content > .tab-pane.active {
+        animation: clean-fade-in .15s ease-out;
+    }
+}
+
+@keyframes clean-slide-in {
+    from {
+        opacity: 0;
+        translate: 1.5rem 0;
+    }
+}
+
+@keyframes clean-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     [data-theme^=clean] *,
     [data-theme^=clean] *::before,
@@ -939,6 +983,12 @@
    as accessible name, so the text label can go. */
 [data-theme^=clean] .topbar-site:not(:has(img[src*="typo3_logo"])) .topbar-site-title {
     display: none;
+}
+
+/* Core's 35px lets a wide wordmark dominate the slim topbar; the logo should
+   sit at the weight of the module icons, not above them. */
+[data-theme^=clean] .topbar-site-logo img {
+    max-height: 26px;
 }
 
 [data-theme=clean-focus] .topbar-site-version {
