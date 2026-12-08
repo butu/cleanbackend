@@ -795,6 +795,12 @@
     --pagemodule-grid-inner-spacing: 0px;
 }
 
+/* Core centres normal-width modules while the docheader stays left, so forms
+   started mid-screen under left-aligned Save/Close buttons. */
+[data-theme^=clean] .module-layout-normal .module-body-container {
+    margin-inline: 0;
+}
+
 /* Pull the grid out by its outer border-spacing so cards line up with the page title. */
 [data-theme^=clean] .t3-grid-container {
     margin-inline: calc(var(--pagemodule-grid-spacing) * -1);

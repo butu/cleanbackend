@@ -82,3 +82,39 @@
     outline-width: 2px;
     outline-offset: -2px;
 }
+
+/* Core opens the edit drawer far wider than its 60rem form, stranding the
+   actions at the screen edge; capping it at form width keeps the page visible. */
+[data-theme^=clean] .modal-position-sheet.modal-type-iframe {
+    max-width: min(65rem, 100vw);
+}
+
+[data-theme^=clean] .contextual-record-edit {
+    --contextual-record-edit-bg: var(--clean-surface);
+    --contextual-record-edit-border-color: var(--clean-border);
+}
+
+[data-theme^=clean] .contextual-record-edit-header {
+    min-height: 3.5rem;
+    padding: .75rem 1.5rem;
+}
+
+[data-theme^=clean] .contextual-record-edit-title {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+[data-theme^=clean] .contextual-record-edit-header .btn {
+    --typo3-btn-padding-y: var(--typo3-input-sm-padding-y);
+    --typo3-btn-font-size: var(--typo3-input-sm-font-size);
+}
+
+[data-theme^=clean] .contextual-record-edit-body {
+    padding: 1.5rem;
+}
+
+/* The drawer already has form width, so the form fills it and ends on the
+   same edge as Save and Close. */
+[data-theme^=clean] .contextual-record-edit-body .typo3-TCEforms {
+    max-width: none;
+}
