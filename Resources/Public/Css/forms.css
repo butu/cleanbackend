@@ -24,8 +24,29 @@
     border-top: 1px solid var(--clean-border);
 }
 
-[data-theme^=clean] .tab-pane > .form-section:first-child {
-    padding-top: .25rem;
+/* Every tab starts with a hidden heading, so the first section is never
+   :first-child; without a group title it would sit 10px under the tabs. */
+[data-theme^=clean] .tab-pane > .form-section:first-of-type {
+    padding-top: 1.25rem;
+}
+
+/* The character counter is a passive note, not an alert. Core floats it over
+   whatever follows the field; on the label line, right-aligned, it covers
+   nothing. Warning and danger states keep core's coloured hint. */
+[data-theme^=clean] typo3-backend-formengine-char-counter:has(> .form-hint--info) {
+    top: auto;
+    bottom: 100%;
+    inset-inline: auto 0;
+}
+
+[data-theme^=clean] typo3-backend-formengine-char-counter .form-hint--info {
+    margin: 0 0 .375rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: .75rem;
+    color: var(--clean-muted);
 }
 
 /* Group titles often repeat the tab name ("General"), so they act as quiet
@@ -50,14 +71,13 @@
     max-width: none !important;
 }
 
-/* Inline records (IRRE): separate canvas-tinted blocks inside the white form
-   instead of a slab of joined rows. The tint alone is too faint on white, so
-   they take the same light outline as the inputs around them. */
+/* Inline records (IRRE): separate filled blocks inside the white form instead
+   of a slab of joined rows. The button fill is strong enough on white to set
+   them apart without an outline. */
 [data-theme^=clean] .form-irre-object.panel {
-    --typo3-panel-bg: var(--clean-canvas);
-    --typo3-panel-border-color: var(--clean-input-border);
-    border-color: var(--typo3-panel-border-color);
-    --typo3-panel-header-bg: var(--clean-canvas);
+    --typo3-panel-bg: var(--clean-fill);
+    --typo3-panel-border-color: transparent;
+    --typo3-panel-header-bg: var(--clean-fill);
     --typo3-panel-border-radius-top: var(--clean-radius);
     --typo3-panel-border-radius-bottom: var(--clean-radius);
 }
